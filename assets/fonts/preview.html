@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier — 번들 폰트 명세 (Type Specimen)</title>
+<link rel="stylesheet" href="./fonts.css">
+<style>
+  :root{ --paper:#F4F1E9; --ink:#16130F; --mut:#8A8375; --rule:#D8D2C4; --red:#E23A2E; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); color:var(--ink);
+        font-family:'Pretendard','Noto Sans KR',sans-serif;
+        background-image:linear-gradient(#E5E0D3 1px,transparent 1px),linear-gradient(90deg,#E5E0D3 1px,transparent 1px);
+        background-size:56px 56px; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:48px 32px 96px; }
+  header{ border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:8px;
+          display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  header h1{ font-family:'Nanum Myeongjo',serif; font-weight:800; font-size:34px; margin:0; letter-spacing:-0.01em; }
+  header .meta{ font-family:'Space Mono',monospace; font-size:12px; color:var(--mut); letter-spacing:0.1em; }
+  .lead{ font-family:'Space Mono',monospace; font-size:12px; color:var(--mut); letter-spacing:0.06em; margin:10px 0 40px; }
+  .cat{ font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.28em; color:var(--red);
+        margin:44px 0 4px; display:flex; align-items:center; gap:12px; }
+  .cat::after{ content:''; flex:1; height:1px; background:var(--ink); }
+  .card{ border-bottom:1px solid var(--rule); padding:20px 0; }
+  .card .row{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; flex-wrap:wrap; gap:6px; }
+  .card .name{ font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.04em; }
+  .card .name b{ font-weight:700; }
+  .card .tag{ font-family:'Space Mono',monospace; font-size:10.5px; color:var(--mut); letter-spacing:0.08em; }
+  .sample{ font-size:34px; line-height:1.25; margin:0; word-break:keep-all; }
+  .sub{ font-size:15px; color:#4a463f; margin:8px 0 0; line-height:1.5; }
+  .w{ display:inline; }
+  footer{ margin-top:64px; font-family:'Space Mono',monospace; font-size:11px; color:var(--mut);
+          border-top:1px solid var(--rule); padding-top:16px; line-height:1.8; }
+  .fx{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:14px; }
+  .fx > div{ background:#fff; border:1px solid var(--rule); padding:16px; }
+  .fx .lbl{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.14em; color:var(--mut); margin-bottom:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>번들 폰트 명세</h1>
+    <span class="meta">ATELIER · TYPE SPECIMEN · 2026</span>
+  </header>
+  <p class="lead">한글 17종 · 영문 12종 — 전부 self-host woff2 (오프라인 동작). 다람쥐 헌 쳇바퀴에 타고파 · The quick brown fox · 0123456789</p>
+
+  <div class="cat">한글 · 산세리프 (SANS)</div>
+  <div class="card"><div class="row"><span class="name"><b>Pretendard</b></span><span class="tag">400 / 700 · 본문 국민폰트</span></div><p class="sample" style="font-family:'Pretendard'">황혼의 도서관을 지키는 말 없는 사서 <b style="font-weight:700">세리아</b></p><p class="sub" style="font-family:'Pretendard'">가독성이 뛰어나 본문·UI 기본값으로 적합합니다. Pretendard 24 · 171cm.</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Noto Sans KR</b></span><span class="tag">400 / 700 · 표준 고딕</span></div><p class="sample" style="font-family:'Noto Sans KR'">황혼의 도서관을 지키는 사서 <b style="font-weight:700">세리아</b></p></div>
+  <div class="card"><div class="row"><span class="name"><b>Gothic A1</b></span><span class="tag">400 / 700 · 라벨/캡션</span></div><p class="sample" style="font-family:'Gothic A1'">황혼의 도서관을 지키는 사서 <b style="font-weight:700">세리아</b></p></div>
+  <div class="card"><div class="row"><span class="name"><b>IBM Plex Sans KR</b></span><span class="tag">400 / 600 · 테크</span></div><p class="sample" style="font-family:'IBM Plex Sans KR'">황혼의 도서관을 지키는 사서 세리아</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Nanum Gothic</b></span><span class="tag">400 / 800</span></div><p class="sample" style="font-family:'Nanum Gothic'">황혼의 도서관을 지키는 사서 <b style="font-weight:800">세리아</b></p></div>
+  <div class="card"><div class="row"><span class="name"><b>Gowun Dodum</b></span><span class="tag">400 · 부드러운 고딕</span></div><p class="sample" style="font-family:'Gowun Dodum'">황혼의 도서관을 지키는 사서 세리아</p></div>
+
+  <div class="cat">한글 · 명조/세리프 (SERIF)</div>
+  <div class="card"><div class="row"><span class="name"><b>Nanum Myeongjo</b></span><span class="tag">400 / 800 · 도록 제목</span></div><p class="sample" style="font-family:'Nanum Myeongjo'">황혼의 도서관을 지키는 사서 <b style="font-weight:800">세리아</b></p></div>
+  <div class="card"><div class="row"><span class="name"><b>Gowun Batang</b></span><span class="tag">400 / 700 · 감성 본문</span></div><p class="sample" style="font-family:'Gowun Batang'">황혼의 도서관을 지키는 사서 세리아</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Song Myung</b></span><span class="tag">400 · 얇은 세로쓰기</span></div><p class="sample" style="font-family:'Song Myung'">황혼의 도서관을 지키는 사서 세리아</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Hahmlet</b></span><span class="tag">400 / 700 · 모던 세리프</span></div><p class="sample" style="font-family:'Hahmlet'">황혼의 도서관을 지키는 사서 <b style="font-weight:700">세리아</b></p></div>
+
+  <div class="cat">한글 · 디스플레이 (DISPLAY)</div>
+  <div class="card"><div class="row"><span class="name"><b>Black Han Sans</b></span><span class="tag">400 · 만화 타이틀</span></div><p class="sample" style="font-family:'Black Han Sans';font-size:44px">세리아 · 황혼도서관</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Do Hyeon</b></span><span class="tag">400 · 임팩트</span></div><p class="sample" style="font-family:'Do Hyeon';font-size:40px">세리아 CHARACTER 01</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Jua</b></span><span class="tag">400 · 둥근 굵기</span></div><p class="sample" style="font-family:'Jua';font-size:40px">세리아 황혼도서관</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Gugi</b></span><span class="tag">400 · 붓 데코</span></div><p class="sample" style="font-family:'Gugi';font-size:40px">세리아 황혼도서관</p></div>
+
+  <div class="cat">한글 · 손글씨 (HANDWRITING)</div>
+  <div class="card"><div class="row"><span class="name"><b>Gaegu</b></span><span class="tag">400 / 700 · 콜라주 메모</span></div><p class="sample" style="font-family:'Gaegu';font-size:32px">이 표정, 최고!! 세리아 노트</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Nanum Pen Script</b></span><span class="tag">400 · 펜글씨</span></div><p class="sample" style="font-family:'Nanum Pen Script';font-size:34px">거짓말은 사절 — 세리아</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Gamja Flower</b></span><span class="tag">400 · 아기자기</span></div><p class="sample" style="font-family:'Gamja Flower';font-size:32px">홍차 한 잔 어때요? 세리아</p></div>
+
+  <div class="cat">영문 · SANS / DISPLAY / SERIF / MONO</div>
+  <div class="card"><div class="row"><span class="name"><b>Archivo</b></span><span class="tag">400 / 700 / 900 · 그로테스크</span></div><p class="sample" style="font-family:'Archivo'">Distorted <b style="font-weight:900">ARCHIVIST</b> 2026</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Space Grotesk</b></span><span class="tag">400 / 700</span></div><p class="sample" style="font-family:'Space Grotesk'">The Archivist of the Dusk Library</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Anton</b></span><span class="tag">400 · 콘덴스 포스터</span></div><p class="sample" style="font-family:'Anton';font-size:42px;letter-spacing:0.01em">DISTORTED PHOTOGRAPHY</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Bebas Neue</b></span><span class="tag">400 · 콘덴스 캡스</span></div><p class="sample" style="font-family:'Bebas Neue';font-size:42px;letter-spacing:0.04em">CHARACTER FILE No.216</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Syne</b></span><span class="tag">700 / 800 · 모던 시크</span></div><p class="sample" style="font-family:'Syne';font-weight:800;font-size:38px">Seria — Long Life</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Unbounded</b></span><span class="tag">700 · 지오 볼드</span></div><p class="sample" style="font-family:'Unbounded';font-weight:700;font-size:34px">ATELIER STUDIO</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Fraunces</b></span><span class="tag">400 / 600 · 에디토리얼 세리프</span></div><p class="sample" style="font-family:'Fraunces'">A Character, Bound in Paper &amp; Ink</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Newsreader</b></span><span class="tag">400 · 기사 본문</span></div><p class="sample" style="font-family:'Newsreader'">She trusted letters more than people.</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Instrument Serif</b></span><span class="tag">400 · 디스플레이 세리프</span></div><p class="sample" style="font-family:'Instrument Serif';font-size:40px">The Dusk Library, Vol. 1</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Pirata One</b></span><span class="tag">400 · 블랙레터 악센트</span></div><p class="sample" style="font-family:'Pirata One';font-size:38px">Distorted Chronicle</p></div>
+  <div class="card"><div class="row"><span class="name"><b>Space Mono</b></span><span class="tag">400 / 700 · 라벨/바코드</span></div><p class="sample" style="font-family:'Space Mono';font-size:22px">PROFILE / N&deg;216 / 8809216</p></div>
+  <div class="card"><div class="row"><span class="name"><b>IBM Plex Mono</b></span><span class="tag">400 / 700 · 캡션</span></div><p class="sample" style="font-family:'IBM Plex Mono';font-size:22px">age:24 height:171cm job:archivist</p></div>
+
+  <footer>
+    폰트 출처: fontsource (@jsDelivr) · Pretendard (orioncactus). 라이선스: 각 OFL/개별 라이선스 준수.<br>
+    재다운로드: <b>download-fonts.ps1</b> 실행 · 정의: <b>fonts.css</b> · 파일: <b>files/*.woff2</b>
+  </footer>
+</div>
+</body>
+</html>
