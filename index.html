@@ -26,6 +26,18 @@
   .btn{ border:1px solid var(--line); background:#fff; font-size:13px; padding:6px 12px; border-radius:7px; color:#333; display:inline-flex; align-items:center; gap:6px; }
   .btn.dark{ background:var(--ink); color:#fff; border-color:var(--ink); }
   .btn:disabled{ opacity:.35; cursor:default; }
+  .zoomctl{ display:flex; align-items:center; gap:2px; }
+  #darkToggle.on{ background:var(--ink); color:#fff; }
+  /* editor dark mode (chrome only; sheet keeps its own theme) */
+  body[data-ui=dark]{ --bg:#242424; --rail:#1e1e1e; --line:#383838; --ink:#ececec; --mut:#8f8f8f; }
+  body[data-ui=dark] .top{ background:#171717; }
+  body[data-ui=dark] .tab, body[data-ui=dark] .mood, body[data-ui=dark] .btn, body[data-ui=dark] .addgrid button,
+  body[data-ui=dark] .field select, body[data-ui=dark] .field input[type=number], body[data-ui=dark] .hexrow input,
+  body[data-ui=dark] .chip, body[data-ui=dark] .expmenu, body[data-ui=dark] .expmenu .seg button, body[data-ui=dark] .modalwin, body[data-ui=dark] .tplcard{ background:#2b2b2b; color:#dcdcdc; border-color:#3a3a3a; }
+  body[data-ui=dark] .tab.on, body[data-ui=dark] .btn.dark, body[data-ui=dark] .mood.on, body[data-ui=dark] .expmenu .seg button.on, body[data-ui=dark] #darkToggle.on{ background:#e8e8e8; color:#1a1a1a; border-color:#e8e8e8; }
+  body[data-ui=dark] .charrow{ color:#ccc; } body[data-ui=dark] .charrow:hover{ background:#2e2e2e; }
+  body[data-ui=dark] .charrow.cur{ background:#e8e8e8; color:#1a1a1a; }
+  body[data-ui=dark] .sec h3, body[data-ui=dark] .hint, body[data-ui=dark] .field label, body[data-ui=dark] .brand{ color:#9a9a9a; }
   .expwrap{ position:relative; display:inline-block; }
   .expmenu{ display:none; position:absolute; right:0; top:calc(100% + 6px); z-index:200; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; width:252px; }
   .expmenu.open{ display:block; }
@@ -275,6 +287,15 @@
   .block.active .bgm .bgmu{ display:block; }
   .exporting .bgm .bgmu{ display:none!important; }
   .bgm .bgmlink{ font-size:12px; color:var(--accent); text-decoration:none; border:1px solid var(--accent); border-radius:20px; padding:3px 12px; white-space:nowrap; }
+  /* modal + templates */
+  .modalov{ position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:10000; display:flex; align-items:center; justify-content:center; }
+  .modalwin{ background:#fff; border-radius:12px; padding:18px; width:min(92vw,440px); max-height:90vh; overflow:auto; display:flex; flex-direction:column; gap:12px; }
+  .tplgrid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .tplcard{ border:1px solid var(--line); border-radius:8px; padding:16px 10px; background:#fafafa; color:#333; font-size:13px; text-align:center; }
+  .tplcard:hover{ border-color:#bbb; background:#f2f2f2; }
+  .snaprow{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 8px; border-bottom:1px solid var(--line); font-size:12.5px; }
+  .snaprow .sa{ display:flex; gap:6px; }
+  .snaprow button{ font-size:11px; padding:2px 9px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#444; }
   /* preset chips + font fav */
   .preset.dim{ opacity:.45; pointer-events:none; }
   .chips{ display:flex; flex-wrap:wrap; gap:5px; }
@@ -304,6 +325,13 @@
       <button class="mood" data-mood="chic">시크</button>
     </div>
     <span class="spacer"></span>
+    <div class="zoomctl">
+      <button class="btn" id="zoomOut" title="축소" style="padding:5px 9px">−</button>
+      <span class="mono" id="zoomLbl" style="font-size:11px;min-width:40px;text-align:center">100%</span>
+      <button class="btn" id="zoomIn" title="확대" style="padding:5px 9px">＋</button>
+      <button class="btn" id="zoomFit" title="화면 맞춤" style="padding:5px 8px">맞춤</button>
+    </div>
+    <button class="btn" id="darkToggle" title="에디터 다크모드" style="padding:5px 9px">◐</button>
     <span id="saveState" class="mono" style="font-size:11px;color:#9a9a9a;margin-right:4px"></span>
     <button class="btn" id="undoBtn" title="실행취소 (Ctrl+Z)" disabled>↶</button>
     <button class="btn" id="redoBtn" title="다시실행 (Ctrl+Shift+Z)" disabled>↷</button>
@@ -329,6 +357,10 @@
         <h3>내 캐릭터</h3>
         <div id="charList"></div>
         <button class="btn" id="newChar" style="width:100%;justify-content:center;margin-top:6px">＋ 새 캐릭터</button>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <button class="btn" id="dupChar" style="flex:1;justify-content:center">복제</button>
+          <button class="btn" id="fullBackup" style="flex:1;justify-content:center">전체 백업</button>
+        </div>
       </div>
       <div class="sec">
         <h3>블록 추가</h3>
@@ -511,6 +543,41 @@ async function newChar(){ await saveNow(); doc=emptyDoc(); activeId=null; undoSt
 async function deleteChar(id){ try{ await dbDel(id); }catch(e){}
   if(id===doc.id){ let all=[]; try{ all=await dbGetAll()||[]; }catch(e){} doc = all.length? normalize(all[0].doc) : emptyDoc(); activeId=null; undoStack=[]; redoStack=[]; syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); await saveNow(); }
   else refreshCharList(); }
+/* ---------- templates / cast management ---------- */
+function mkBlock(type,extra){ return Object.assign({id:uid(),type,style:{},fx:'none'}, extra||{}); }
+function idBlock(kicker){ return mkBlock('identity',{kicker:kicker||'',name:'',tagline:'',portraitOrig:null,portraitColor:null,portraitGray:null,grayscale:true,frame:true}); }
+const TEMPLATES={
+  blank:{ name:'빈 문서', make:()=>emptyDoc().blocks },
+  basic:{ name:'기본 프로필', make:()=>[ idBlock(),
+    mkBlock('keyValue',{label:'기본 정보',items:['나이','키','생일','직업','성별','혈액형'].map(k=>({k,v:''}))}),
+    mkBlock('tags',{label:'좋아하는 것',items:['']}), mkBlock('tags',{label:'싫어하는 것',items:['']}),
+    mkBlock('text',{label:'성격',body:''}), mkBlock('quote',{text:'',source:''}) ]},
+  trpg:{ name:'TRPG 능력치', make:()=>[ idBlock(),
+    mkBlock('keyValue',{label:'기본',items:['종족','직업','레벨'].map(k=>({k,v:''}))}),
+    mkBlock('statBar',{label:'능력치',chart:'radar',stats:['힘','민첩','지능','체력','매력','운'].map(k=>({k,v:50}))}),
+    mkBlock('tags',{label:'장비·기술',items:['']}), mkBlock('text',{label:'배경',body:''}) ]},
+  rel:{ name:'관계 중심', make:()=>[ idBlock(),
+    mkBlock('keyValue',{label:'기본 정보',items:['나이','소속'].map(k=>({k,v:''}))}),
+    mkBlock('relation',{label:'관계',view:'graph',items:[{name:'',role:'',note:''},{name:'',role:'',note:''},{name:'',role:'',note:''}]}),
+    mkBlock('text',{label:'성격',body:''}) ]},
+  manga:{ name:'만화 소개면', theme:{preset:'manga'}, make:()=>[ idBlock('CHARACTER'),
+    mkBlock('keyValue',{label:'PROFILE',items:['신장','체중','생일','혈액형','소속'].map(k=>({k,v:''}))}),
+    mkBlock('tags',{label:'좋아하는 것',items:['']}), mkBlock('quote',{text:'',source:''}) ]}
+};
+async function newCharFromTemplate(key){ await saveNow(); const t=TEMPLATES[key]||TEMPLATES.blank; const nd=emptyDoc(); nd.blocks=t.make(); if(t.theme) Object.assign(nd.theme,t.theme);
+  doc=normalize(nd); activeId=null; undoStack=[];redoStack=[];syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); await saveNow(); }
+function openTemplates(){ const ov=document.createElement('div'); ov.className='modalov';
+  ov.innerHTML=`<div class="modalwin"><div class="croptitle">새 캐릭터 — 템플릿 선택</div><div class="tplgrid">`+
+    Object.entries(TEMPLATES).map(([k,t])=>`<button class="tplcard" data-tpl="${k}">${esc(t.name)}</button>`).join('')+
+    `</div><div class="cropbtns"><button class="btn" data-c="cancel">취소</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click',async e=>{ const c=e.target.closest('[data-tpl]'); if(c){ ov.remove(); await newCharFromTemplate(c.dataset.tpl); return; } if(e.target.closest('[data-c="cancel"]')||e.target===ov) ov.remove(); });
+}
+async function dupChar(){ await saveNow(); const nd=clone(doc); nd.id=uid(); const now=new Date().toISOString(); nd.meta={createdAt:now,updatedAt:now}; (nd.blocks||[]).forEach(b=>b.id=uid());
+  doc=normalize(nd); activeId=null; undoStack=[];redoStack=[];syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); await saveNow(); toast('캐릭터를 복제했어요.'); }
+async function fullBackup(){ await saveNow(); let all=[]; try{ all=await dbGetAll()||[]; }catch(e){} const docs=all.map(r=>r.doc);
+  const blob=new Blob([JSON.stringify({receiptBackup:1,exportedAt:new Date().toISOString(),docs},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='receipt-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('전체 백업 저장 ('+docs.length+'개).'); }
 const findB = id => doc.blocks.find(b=>b.id===id);
 const seedRot = id => { let h=0; for(const c of id) h=(h*31+c.charCodeAt(0))|0; return ((h%70)/10)-3.5; };
 
@@ -932,7 +999,12 @@ $('#jsonBtn').addEventListener('click',()=>{ const name=(doc.blocks.find(b=>b.ty
   a.href=URL.createObjectURL(blob); a.download=name+'.receipt.json'; a.click(); URL.revokeObjectURL(a.href); });
 $('#importBtn').addEventListener('click',()=>$('#fileJson').click());
 $('#fileJson').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader();
-  r.onload=async ()=>{ try{ const parsed=normalize(JSON.parse(r.result)); await saveNow(); doc=parsed; activeId=null; undoStack=[]; redoStack=[]; syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); refreshCharList(); }catch(err){ alert('불러오기 실패: 올바른 JSON이 아닙니다.'); } }; r.readAsText(f); e.target.value=''; });
+  r.onload=async ()=>{ try{ const j=JSON.parse(r.result);
+    if(j && j.receiptBackup && Array.isArray(j.docs)){ await saveNow(); let last=null;
+      for(const d of j.docs){ const nd=normalize(d); await dbPut({id:nd.id,name:((nd.blocks.find(b=>b.type==='identity')||{}).name||'').trim()||'무제',createdAt:nd.meta.createdAt,updatedAt:nd.meta.updatedAt,doc:nd}); last=nd; }
+      if(last){ doc=last; localStorage.setItem('receipt:current',doc.id); } activeId=null; undoStack=[];redoStack=[];syncUndoUI(); render(); refreshCharList(); toast('전체 백업 복원 ('+j.docs.length+'개).'); return; }
+    const parsed=normalize(j); await saveNow(); doc=parsed; activeId=null; undoStack=[]; redoStack=[]; syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); refreshCharList();
+  }catch(err){ alert('불러오기 실패: 올바른 JSON이 아닙니다.'); } }; r.readAsText(f); e.target.value=''; });
 
 // 내보내기 폰트 임베딩: 사용된 폰트만 + 캐시 + 병렬 fetch + FileReader
 const FONT_CACHE=new Map();
@@ -969,6 +1041,7 @@ async function renderExport(){
   await document.fonts.ready;
   const sheet=$('#sheet'); const opt=expOpt();
   sheet.classList.add('exporting');
+  const prevZoom=sheet.style.zoom; sheet.style.zoom='';
   let img, paper;
   try{
     const fontEmbedCSS=await buildFontEmbedCSS(sheet);
@@ -977,7 +1050,7 @@ async function renderExport(){
     const pngUrl=await htmlToImage.toPng(sheet,{ pixelRatio:opt.scale||2, backgroundColor: transparent?undefined:paper, fontEmbedCSS,
       filter:(n)=> doc.page.paperTexture ? true : !(n.classList&&n.classList.contains('grain')) });
     img=await loadImg(pngUrl);
-  } finally { sheet.classList.remove('exporting'); }
+  } finally { sheet.classList.remove('exporting'); sheet.style.zoom=prevZoom; }
   let W=img.width, H=img.height;
   if(opt.aspect==='square'){ W=H=Math.max(W,H); }
   else if(opt.aspect==='story'){ if(H/W < 16/9) H=Math.round(W*16/9); else W=Math.round(H*9/16); }
@@ -1003,6 +1076,16 @@ $('#expSave').addEventListener('click',()=>doExport('save'));
 $('#expCopy').addEventListener('click',()=>doExport('copy'));
 document.addEventListener('click',()=>$('#exportMenu').classList.remove('open'));
 
+// canvas zoom + editor dark mode
+let uiZoom=parseFloat(localStorage.getItem('receipt:zoom'))||1;
+function applyZoom(){ uiZoom=Math.max(0.4,Math.min(2,uiZoom||1)); const s=$('#sheet'); if(s)s.style.zoom=uiZoom; const l=$('#zoomLbl'); if(l)l.textContent=Math.round(uiZoom*100)+'%'; try{localStorage.setItem('receipt:zoom',uiZoom);}catch(_){} }
+$('#zoomIn').addEventListener('click',()=>{ uiZoom=Math.round((uiZoom+0.1)*10)/10; applyZoom(); });
+$('#zoomOut').addEventListener('click',()=>{ uiZoom=Math.round((uiZoom-0.1)*10)/10; applyZoom(); });
+$('#zoomFit').addEventListener('click',()=>{ const st=$('.stage'); const sw=(doc.page&&doc.page.width)||720; uiZoom=Math.max(0.4,Math.min(2,(st.clientWidth-68)/sw)); applyZoom(); });
+let uiDark=localStorage.getItem('receipt:dark')==='1';
+function applyDark(){ document.body.dataset.ui=uiDark?'dark':''; const b=$('#darkToggle'); if(b)b.classList.toggle('on',uiDark); try{localStorage.setItem('receipt:dark',uiDark?'1':'0');}catch(_){} }
+$('#darkToggle').addEventListener('click',()=>{ uiDark=!uiDark; applyDark(); });
+
 // deselect on stage bg click
 $('.stage').addEventListener('mousedown',e=>{ if(e.target.classList.contains('stage')){ activeId=null; render(); }});
 
@@ -1017,9 +1100,10 @@ document.addEventListener('keydown',e=>{
   if((e.key==='Delete'||e.key==='Backspace') && !editing && activeId){ e.preventDefault(); record(); doc.blocks=doc.blocks.filter(x=>x.id!==activeId); activeId=null; render(); }
 });
 buildSwatches();
-$('#newChar').onclick=newChar;
+$('#newChar').onclick=openTemplates; $('#dupChar').onclick=dupChar; $('#fullBackup').onclick=fullBackup;
 $('#charList').addEventListener('click',async e=>{ const del=e.target.closest('[data-del]'); if(del){ e.stopPropagation(); await deleteChar(del.dataset.del); return; } const row=e.target.closest('.charrow'); if(row) switchChar(row.dataset.id); });
-(async()=>{ await load(); render(); refreshCharList(); })();
+applyDark();
+(async()=>{ await load(); render(); refreshCharList(); applyZoom(); })();
 </script>
 </body>
 </html>
