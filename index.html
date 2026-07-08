@@ -58,6 +58,14 @@
   .wrap{ display:grid; grid-template-columns:296px 1fr; height:calc(100% - 52px); }
   .rail{ background:var(--rail); border-right:1px solid var(--line); overflow-y:auto; padding:14px 14px 60px; }
   .stage{ overflow:auto; padding:34px; display:flex; justify-content:center; align-items:flex-start; }
+  .stagewrap{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .pagebar{ display:flex; gap:4px; align-items:center; }
+  .pagebar .ptab{ min-width:30px; height:26px; border:1px solid var(--line); background:#fff; color:#555; border-radius:6px; font-size:12px; padding:0 8px; display:inline-flex; align-items:center; gap:5px; }
+  .pagebar .ptab.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .pagebar .ptab .px{ opacity:.6; font-size:10px; cursor:pointer; }
+  .pagebar .padd{ width:26px; height:26px; border:1px dashed #bbb; background:transparent; color:#888; border-radius:6px; }
+  body[data-ui=dark] .pagebar .ptab,body[data-ui=dark] .pagebar .padd{ background:#2b2b2b; color:#ccc; border-color:#3a3a3a; }
+  body[data-ui=dark] .pagebar .ptab.on{ background:#e8e8e8; color:#1a1a1a; }
 
   .sec{ margin-bottom:18px; }
   .sec h3{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.18em; color:#9a9a9a; margin:0 0 9px; text-transform:uppercase; }
@@ -95,10 +103,10 @@
 
   .block{ position:relative; }
   .block-tools{ position:absolute; top:-2px; right:-2px; display:none; gap:2px; z-index:40; background:rgba(255,255,255,.94); border:1px solid #dcdcdc; border-radius:6px; padding:2px; }
-  .block:hover>.block-tools{ display:flex; }
+  .block:hover>.block-tools,.block.active>.block-tools{ display:flex; }
   .block-tools button,.block-tools .grip{ width:24px; height:22px; border:none; background:transparent; border-radius:4px; font-size:13px; color:#555; display:flex; align-items:center; justify-content:center; }
   .block-tools button:hover,.block-tools .grip:hover{ background:#eee; }
-  .grip{ cursor:grab; font-size:15px; }
+  .grip{ cursor:grab; font-size:15px; touch-action:none; }
   .block.locked .grip{ opacity:.28; cursor:not-allowed; }
   .block-tools .on{ color:var(--ink); background:#e6e6e6; }
   .block.active{ outline:1px dashed rgba(80,80,80,.4); outline-offset:6px; }
@@ -245,6 +253,10 @@
   .statmode button{ font-size:11px; padding:2px 9px; border:1px solid var(--line); border-radius:5px; background:#fff; color:#444; }
   .statmode button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
   .exporting .statmode{ display:none!important; }
+  .aseg{ display:inline-flex; gap:3px; }
+  .aseg button{ font-size:11px; padding:3px 9px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#444; }
+  .aseg button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  body[data-ui=dark] .aseg button{ background:#2b2b2b; color:#ddd; border-color:#3a3a3a; }
   .radarwrap{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
   .radar{ width:180px; height:180px; flex:0 0 auto; overflow:visible; }
   .radarlabels{ flex:1; min-width:120px; }
@@ -296,6 +308,11 @@
   .snaprow{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 8px; border-bottom:1px solid var(--line); font-size:12.5px; }
   .snaprow .sa{ display:flex; gap:6px; }
   .snaprow button{ font-size:11px; padding:2px 9px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#444; }
+  .copypop{ position:fixed; z-index:600; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.2); padding:6px; min-width:150px; max-height:60vh; overflow:auto; }
+  .copypop .cptitle{ font-size:10px; color:var(--mut); padding:2px 6px 6px; }
+  .copypop button{ display:block; width:100%; text-align:left; font-size:12px; padding:5px 8px; border:none; background:transparent; border-radius:5px; color:#333; }
+  .copypop button:hover{ background:#eee; }
+  body[data-ui=dark] .copypop{ background:#2b2b2b; border-color:#3a3a3a; } body[data-ui=dark] .copypop button{ color:#ddd; } body[data-ui=dark] .copypop button:hover{ background:#3a3a3a; }
   /* preset chips + font fav */
   .preset.dim{ opacity:.45; pointer-events:none; }
   .chips{ display:flex; flex-wrap:wrap; gap:5px; }
@@ -309,11 +326,21 @@
   .body mark{ background:color-mix(in srgb, var(--accent) 34%, transparent); color:inherit; padding:0 .05em; }
   .body a{ color:var(--accent); }
 
-  @media (max-width:900px){ .wrap{ grid-template-columns:1fr; } .rail{ display:none; } }
+  .railtoggle{ display:none; }
+  @media (max-width:900px){
+    .wrap{ grid-template-columns:1fr; }
+    .rail{ position:fixed; top:52px; left:0; bottom:0; width:280px; max-width:86vw; z-index:400; transform:translateX(-100%); transition:transform .2s ease; box-shadow:2px 0 18px rgba(0,0,0,.25); }
+    .rail.open{ transform:none; }
+    .railtoggle{ display:inline-flex; }
+    .stage{ padding:14px; }
+    .top{ gap:8px; padding:0 10px; }
+    .brand,.zoomctl{ display:none; }
+  }
 </style>
 </head>
 <body>
   <div class="top">
+    <button class="btn railtoggle" id="railToggle" title="패널 열기" style="padding:5px 9px">☰</button>
     <span class="brand">Receipt</span>
     <div class="tabs" id="tabs">
       <button class="tab" data-theme="catalog">도록</button>
@@ -344,6 +371,7 @@
         <div class="er"><span>배율</span><span class="seg" data-opt="scale"><button data-v="1">1x</button><button data-v="2">2x</button><button data-v="3">3x</button></span></div>
         <div class="er"><span>판형</span><span class="seg" data-opt="aspect"><button data-v="auto">자동</button><button data-v="square">정사각</button><button data-v="story">9:16</button></span></div>
         <div class="er"><span>투명 배경</span><button class="switch" id="expTransparent"></button></div>
+        <div class="er2"><button class="btn" id="expHtml" style="flex:1;justify-content:center">웹페이지(HTML)로 저장</button></div>
         <div class="er2"><button class="btn" id="expCopy">클립보드 복사</button><button class="btn dark" id="expSave">이미지 저장</button></div>
       </div>
     </div>
@@ -361,6 +389,7 @@
           <button class="btn" id="dupChar" style="flex:1;justify-content:center">복제</button>
           <button class="btn" id="fullBackup" style="flex:1;justify-content:center">전체 백업</button>
         </div>
+        <button class="btn" id="snapBtn" style="width:100%;justify-content:center;margin-top:6px">버전 기록</button>
       </div>
       <div class="sec">
         <h3>블록 추가</h3>
@@ -417,6 +446,7 @@
         <div class="field"><label>타이포 효과</label><select id="stFx">
           <option value="none">없음</option><option value="colorBlock">컬러블록</option><option value="outline">아웃라인</option><option value="highlight">형광</option><option value="underline">밑줄</option><option value="vertical">세로쓰기</option>
         </select></div>
+        <div class="field"><label>정렬</label><span class="aseg" id="stAlign"><button data-v="left">좌</button><button data-v="center">가운데</button><button data-v="right">우</button></span></div>
         <button class="btn" id="stReset" style="width:100%;justify-content:center;margin-top:4px">스타일 초기화</button>
       </div>
 
@@ -430,10 +460,13 @@
     </aside>
 
     <div class="stage">
-      <div class="sheet" id="sheet" data-theme="collage" data-mood="intense">
-        <div class="cropmark cm-tl"></div><div class="cropmark cm-tr"></div><div class="cropmark cm-bl"></div><div class="cropmark cm-br"></div>
-        <div class="blocks" id="blocks"></div>
-        <div class="grain" id="grain"></div>
+      <div class="stagewrap">
+        <div class="pagebar" id="pagebar"></div>
+        <div class="sheet" id="sheet" data-theme="collage" data-mood="intense">
+          <div class="cropmark cm-tl"></div><div class="cropmark cm-tr"></div><div class="cropmark cm-bl"></div><div class="cropmark cm-br"></div>
+          <div class="blocks" id="blocks"></div>
+          <div class="grain" id="grain"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -467,21 +500,50 @@ function clone(o){ return JSON.parse(JSON.stringify(o)); }
 let undoStack=[], redoStack=[], coalesceKey=null, coalesceAt=0;
 function record(){ undoStack.push(clone(doc)); if(undoStack.length>80) undoStack.shift(); redoStack.length=0; coalesceKey=null; syncUndoUI(); }
 function recordCoalesced(key){ const now=performance.now(); if(coalesceKey!==key || now-coalesceAt>900){ record(); } coalesceKey=key; coalesceAt=now; }
-function undo(){ if(!undoStack.length) return; redoStack.push(clone(doc)); doc=undoStack.pop(); activeId=null; coalesceKey=null; render(); syncUndoUI(); }
-function redo(){ if(!redoStack.length) return; undoStack.push(clone(doc)); doc=redoStack.pop(); activeId=null; coalesceKey=null; render(); syncUndoUI(); }
+function undo(){ if(!undoStack.length) return; redoStack.push(clone(doc)); doc=bindDoc(undoStack.pop()); activeId=null; coalesceKey=null; render(); syncUndoUI(); }
+function redo(){ if(!redoStack.length) return; undoStack.push(clone(doc)); doc=bindDoc(redoStack.pop()); activeId=null; coalesceKey=null; render(); syncUndoUI(); }
 function syncUndoUI(){ const u=$('#undoBtn'),r=$('#redoBtn'); if(u)u.disabled=!undoStack.length; if(r)r.disabled=!redoStack.length; }
 function duplicate(b){ record(); const nb=clone(b); nb.id=uid(); nb.locked=false; const i=doc.blocks.indexOf(b); doc.blocks.splice(i+1,0,nb); activeId=nb.id; render(); }
+function openCopyTo(b,anchor){ const others=charCache.filter(c=>c.id!==doc.id);
+  if(!others.length){ toast('복사할 다른 캐릭터가 없어요. 먼저 새 캐릭터를 만드세요.'); return; }
+  const pop=document.createElement('div'); pop.className='copypop';
+  pop.innerHTML='<div class="cptitle">복사할 캐릭터</div>'+others.map(c=>`<button data-cid="${c.id}">${esc(c.name||'무제')}</button>`).join('');
+  document.body.appendChild(pop);
+  const r=anchor.getBoundingClientRect(); pop.style.left=Math.max(6,Math.min(r.left,window.innerWidth-180))+'px'; pop.style.top=(r.bottom+4)+'px';
+  const close=()=>{ pop.remove(); document.removeEventListener('mousedown',onDoc,true); };
+  const onDoc=e=>{ if(!pop.contains(e.target)) close(); };
+  setTimeout(()=>document.addEventListener('mousedown',onDoc,true),0);
+  pop.addEventListener('click',async e=>{ const btn=e.target.closest('[data-cid]'); if(!btn)return; close(); await copyBlockToChar(b,btn.dataset.cid); });
+}
+async function copyBlockToChar(b,cid){ try{ const all=await dbGetAll(); const rec=all.find(x=>x.id===cid); if(!rec)return;
+  const nb=JSON.parse(JSON.stringify(b)); nb.id=uid(); const d=rec.doc;
+  if(!Array.isArray(d.pages)) d.pages=[{id:uid(),blocks:Array.isArray(d.blocks)?d.blocks:[]}];
+  const pg=d.pages[d.pageIndex||0]||d.pages[0]; pg.blocks=pg.blocks||[]; pg.blocks.push(nb);
+  d.meta=d.meta||{}; d.meta.updatedAt=new Date().toISOString();
+  await dbPut({id:rec.id,name:rec.name,createdAt:rec.createdAt,updatedAt:d.meta.updatedAt,doc:d}); toast('블록을 복사했어요.'); refreshCharList(); }catch(e){ toast('복사 실패'); } }
 
+function bindDoc(d){
+  const desc=Object.getOwnPropertyDescriptor(d,'blocks'); const legacy=(desc&&!desc.get)?d.blocks:null;
+  if(!Array.isArray(d.pages)) d.pages=[{id:uid(), blocks:Array.isArray(legacy)?legacy:[]}];
+  if(desc&&!desc.get){ try{ delete d.blocks; }catch(_){} }
+  d.pages=d.pages.filter(p=>p&&typeof p==='object').map(p=>({id:p.id||uid(), blocks:Array.isArray(p.blocks)?p.blocks:[]}));
+  if(!d.pages.length) d.pages=[{id:uid(),blocks:[]}];
+  if(typeof d.pageIndex!=='number'||d.pageIndex<0||d.pageIndex>=d.pages.length) d.pageIndex=0;
+  Object.defineProperty(d,'blocks',{ configurable:true, enumerable:false,
+    get(){ return (d.pages[d.pageIndex]||d.pages[0]).blocks; }, set(v){ (d.pages[d.pageIndex]||d.pages[0]).blocks=v; } });
+  return d;
+}
 function emptyDoc(){
   const now=new Date().toISOString();
-  return { id:uid(), meta:{createdAt:now,updatedAt:now},
+  return bindDoc({ id:uid(), meta:{createdAt:now,updatedAt:now},
     theme:{preset:'collage',mood:'intense',accent:'#2C2A28'},
     page:{paperTexture:false,paperIntensity:0.6,width:720,export:{format:'png',scale:2,transparent:false,aspect:'auto'}},
-    blocks:[
+    pageIndex:0,
+    pages:[{ id:uid(), blocks:[
       {id:uid(),type:'identity',kicker:'',name:'',tagline:'',portraitOrig:null,portraitColor:null,portraitGray:null,grayscale:true,frame:true,style:{},fx:'none'},
       {id:uid(),type:'keyValue',label:'',items:[{k:'',v:''},{k:'',v:''}],style:{},fx:'none'},
       {id:uid(),type:'text',label:'',body:'',style:{},fx:'none'}
-    ]};
+    ]}] });
 }
 function normalize(d){
   if(!d||typeof d!=='object'||Array.isArray(d)) return emptyDoc();
@@ -493,14 +555,15 @@ function normalize(d){
   d.page=Object.assign({paperTexture:false,paperIntensity:0.6,width:720}, d.page&&typeof d.page==='object'?d.page:{});
   d.page.width=Math.max(400,Math.min(1200,+d.page.width||720));
   d.page.export=Object.assign({format:'png',scale:2,transparent:false,aspect:'auto'}, (d.page.export&&typeof d.page.export==='object')?d.page.export:{});
-  if(!Array.isArray(d.blocks)) d.blocks=[];
-  d.blocks=d.blocks.filter(b=>b&&typeof b==='object'&&b.type).map(b=>{ b.id=b.id||uid(); b.style=(b.style&&typeof b.style==='object')?b.style:{}; b.fx=b.fx||'none';
+  bindDoc(d);
+  const cb = arr => arr.filter(b=>b&&typeof b==='object'&&b.type).map(b=>{ b.id=b.id||uid(); b.style=(b.style&&typeof b.style==='object')?b.style:{}; b.fx=b.fx||'none';
     if((b.type==='keyValue'||b.type==='tags'||b.type==='relation')&&!Array.isArray(b.items)) b.items=[];
     if(b.type==='statBar'&&!Array.isArray(b.stats)) b.stats=[];
     if(b.type==='palette'&&!Array.isArray(b.swatches)) b.swatches=[];
     if(b.type==='timeline'&&!Array.isArray(b.events)) b.events=[];
     if(b.type==='gallery'&&!Array.isArray(b.images)) b.images=[];
     if(b.type==='text') b.body=sanitizeHTML(b.body||''); return b; });
+  d.pages.forEach(p=>{ p.blocks=cb(p.blocks); });
   return d;
 }
 function toast(msg){ let t=document.getElementById('__toast'); if(!t){ t=document.createElement('div'); t.id='__toast';
@@ -509,20 +572,29 @@ function toast(msg){ let t=document.getElementById('__toast'); if(!t){ t=documen
 /* ---------- storage: IndexedDB (이미지 많은 캐릭터도 용량 걱정 없음) ---------- */
 const DB_NAME='receipt', STORE='chars';
 let _db=null;
-function idb(){ return _db?Promise.resolve(_db):new Promise((res,rej)=>{ const rq=indexedDB.open(DB_NAME,1);
-  rq.onupgradeneeded=()=>{ if(!rq.result.objectStoreNames.contains(STORE)) rq.result.createObjectStore(STORE,{keyPath:'id'}); };
+function idb(){ return _db?Promise.resolve(_db):new Promise((res,rej)=>{ const rq=indexedDB.open(DB_NAME,2);
+  rq.onupgradeneeded=()=>{ const db=rq.result; if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE,{keyPath:'id'});
+    if(!db.objectStoreNames.contains('snaps')){ const s=db.createObjectStore('snaps',{keyPath:'sid'}); s.createIndex('charId','charId',{unique:false}); } };
   rq.onsuccess=()=>{ _db=rq.result; res(_db); }; rq.onerror=()=>rej(rq.error); }); }
 function idbStore(mode){ return idb().then(db=>db.transaction(STORE,mode).objectStore(STORE)); }
 function pr(req){ return new Promise((res,rej)=>{ req.onsuccess=()=>res(req.result); req.onerror=()=>rej(req.error); }); }
 async function dbPut(rec){ return pr((await idbStore('readwrite')).put(rec)); }
 async function dbGetAll(){ return pr((await idbStore('readonly')).getAll()); }
 async function dbDel(id){ return pr((await idbStore('readwrite')).delete(id)); }
+function snapStore(mode){ return idb().then(db=>db.transaction('snaps',mode).objectStore('snaps')); }
+async function snapPut(rec){ return pr((await snapStore('readwrite')).put(rec)); }
+async function snapAllFor(cid){ return pr((await snapStore('readonly')).index('charId').getAll(cid)); }
+async function snapDel(sid){ return pr((await snapStore('readwrite')).delete(sid)); }
+let snapTimes={};
+async function takeSnapshot(auto){ try{ await snapPut({sid:uid(),charId:doc.id,time:new Date().toISOString(),doc:JSON.parse(JSON.stringify(doc))}); snapTimes[doc.id]=Date.now();
+  let all=await snapAllFor(doc.id); if(all.length>12){ all.sort((a,b)=>(a.time||'').localeCompare(b.time||'')); for(const s of all.slice(0,all.length-12)) await snapDel(s.sid); } if(!auto) toast('스냅샷을 저장했어요.'); }catch(e){} }
+function autoSnapshot(){ if(!doc||!doc.id)return; if(Date.now()-(snapTimes[doc.id]||0) > 300000){ snapTimes[doc.id]=Date.now(); takeSnapshot(true); } }
 
-const charName=()=>((doc.blocks.find(b=>b.type==='identity')||{}).name||'').trim()||'무제';
+const charName=()=>(((doc.pages||[]).flatMap(p=>p.blocks||[]).find(b=>b.type==='identity')||{}).name||'').trim()||'무제';
 let quotaWarned=false;
 function setSaveState(s){ const el=$('#saveState'); if(!el)return; if(s==='saved'){ const d=new Date(); el.textContent='저장됨 · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); } else el.textContent = s==='saving'?'저장 중…':s==='err'?'저장 실패':''; }
 async function saveNow(){ clearTimeout(saveT); try{ doc.meta=doc.meta||{}; doc.meta.updatedAt=new Date().toISOString();
-    await dbPut({id:doc.id,name:charName(),createdAt:doc.meta.createdAt,updatedAt:doc.meta.updatedAt,doc}); localStorage.setItem('receipt:current',doc.id); setSaveState('saved'); refreshCharList(); }
+    await dbPut({id:doc.id,name:charName(),createdAt:doc.meta.createdAt,updatedAt:doc.meta.updatedAt,doc}); localStorage.setItem('receipt:current',doc.id); setSaveState('saved'); refreshCharList(); autoSnapshot(); }
   catch(e){ setSaveState('err'); if(!quotaWarned){ quotaWarned=true; toast('저장 실패 — [JSON 저장]으로 백업하세요.'); } } }
 function save(){ setSaveState('saving'); clearTimeout(saveT); saveT=setTimeout(saveNow,350); }
 async function load(){
@@ -573,11 +645,25 @@ function openTemplates(){ const ov=document.createElement('div'); ov.className='
   document.body.appendChild(ov);
   ov.addEventListener('click',async e=>{ const c=e.target.closest('[data-tpl]'); if(c){ ov.remove(); await newCharFromTemplate(c.dataset.tpl); return; } if(e.target.closest('[data-c="cancel"]')||e.target===ov) ov.remove(); });
 }
-async function dupChar(){ await saveNow(); const nd=clone(doc); nd.id=uid(); const now=new Date().toISOString(); nd.meta={createdAt:now,updatedAt:now}; (nd.blocks||[]).forEach(b=>b.id=uid());
+async function dupChar(){ await saveNow(); const nd=clone(doc); nd.id=uid(); const now=new Date().toISOString(); nd.meta={createdAt:now,updatedAt:now}; (nd.pages||[]).forEach(p=>(p.blocks||[]).forEach(b=>b.id=uid()));
   doc=normalize(nd); activeId=null; undoStack=[];redoStack=[];syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); await saveNow(); toast('캐릭터를 복제했어요.'); }
 async function fullBackup(){ await saveNow(); let all=[]; try{ all=await dbGetAll()||[]; }catch(e){} const docs=all.map(r=>r.doc);
   const blob=new Blob([JSON.stringify({receiptBackup:1,exportedAt:new Date().toISOString(),docs},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='receipt-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('전체 백업 저장 ('+docs.length+'개).'); }
+async function openSnapshots(){ await saveNow(); let snaps=[]; try{ snaps=await snapAllFor(doc.id)||[]; }catch(e){} snaps.sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  const fmt=t=>{ try{ return new Date(t).toLocaleString('ko',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(_){ return t; } };
+  const ov=document.createElement('div'); ov.className='modalov';
+  ov.innerHTML=`<div class="modalwin"><div class="croptitle">버전 기록 — ${esc(charName())}</div>
+    <div id="snapList">${ snaps.length? snaps.map(s=>`<div class="snaprow"><span>${fmt(s.time)}</span><span class="sa"><button data-restore="${s.sid}">복원</button><button data-delsnap="${s.sid}">삭제</button></span></div>`).join('') : '<div class="hint">아직 스냅샷이 없습니다. 5분마다 자동 저장되며, 아래 버튼으로 즉시 남길 수 있습니다.</div>' }</div>
+    <div class="cropbtns"><button class="btn" data-c="cancel">닫기</button><button class="btn dark" id="snapNow">지금 스냅샷</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click',async e=>{
+    if(e.target.closest('#snapNow')){ await takeSnapshot(false); ov.remove(); openSnapshots(); return; }
+    const r=e.target.closest('[data-restore]'); if(r){ const s=snaps.find(x=>x.sid===r.dataset.restore); if(s){ record(); doc=normalize(JSON.parse(JSON.stringify(s.doc))); activeId=null; localStorage.setItem('receipt:current',doc.id); render(); toast('해당 버전으로 복원했어요.'); } ov.remove(); return; }
+    const d=e.target.closest('[data-delsnap]'); if(d){ try{ await snapDel(d.dataset.delsnap); }catch(_){} ov.remove(); openSnapshots(); return; }
+    if(e.target.closest('[data-c="cancel"]')||e.target===ov) ov.remove();
+  });
+}
 const findB = id => doc.blocks.find(b=>b.id===id);
 const seedRot = id => { let h=0; for(const c of id) h=(h*31+c.charCodeAt(0))|0; return ((h%70)/10)-3.5; };
 
@@ -702,6 +788,7 @@ function renderBlock(b){
   const wrap=document.createElement('div');
   wrap.className='block'+(b.id===activeId?' active':'')+(b.locked?' locked':''); wrap.dataset.type=b.type; wrap.dataset.id=b.id;
   if(doc.theme.preset==='collage' && b.type!=='identity'){ wrap.style.transform=`rotate(${seedRot(b.id).toFixed(2)}deg)`; wrap.style.margin=(seedRot(b.id)>0?'0 0 0 12px':'0 12px 0 0'); }
+  if(b.align) wrap.style.textAlign=b.align;
   const fx=fxClass(b); let html='';
   if(b.type==='identity'){
     html=`<div class="idw">${portraitHTML(b)}<div class="idmeta">
@@ -757,6 +844,7 @@ function renderBlock(b){
       <span class="grip" ${b.locked?'':'draggable="true"'} data-action="grip" title="드래그로 이동">⠿</span>
       <button data-action="lock" class="${b.locked?'on':''}" title="위치 잠금">${lockSVG(!!b.locked)}</button>
       <button data-action="dup" title="복제 (Ctrl+D)">⧉</button>
+      <button data-action="copyto" title="다른 캐릭터로 복사">⇉</button>
       <button data-action="del" title="삭제">✕</button>
     </div>` + html;
   const prim = wrap.querySelector('.name,.body,.qt,.tagline');
@@ -782,8 +870,14 @@ function render(){
   $('#pageW').value=doc.page.width||720; $('#pageWV').textContent=doc.page.width||720;
   $('#hexInput').value=doc.theme.accent||'';
   document.querySelectorAll('#swatches button').forEach(s=>s.classList.toggle('on',s.dataset.hex.toLowerCase()===(doc.theme.accent||'').toLowerCase()));
-  syncStylePanel(); syncImgPos(); syncPreset(); save(); warmFonts();
+  syncStylePanel(); syncImgPos(); syncPreset(); renderPageBar(); save(); warmFonts();
 }
+function renderPageBar(){ const el=$('#pagebar'); if(!el)return; const n=(doc.pages||[]).length;
+  el.innerHTML = (doc.pages||[]).map((p,i)=>`<button class="ptab${i===doc.pageIndex?' on':''}" data-page="${i}">${i+1}${n>1?`<span class="px" data-delpage="${i}" title="페이지 삭제">✕</span>`:''}</button>`).join('') + `<button class="padd" id="addPage" title="페이지 추가">＋</button>`;
+}
+function switchPage(i){ if(i===doc.pageIndex||i<0||i>=doc.pages.length)return; doc.pageIndex=i; activeId=null; render(); }
+function addPage(){ record(); doc.pages.push({id:uid(),blocks:[]}); doc.pageIndex=doc.pages.length-1; activeId=null; render(); }
+function delPage(i){ if(doc.pages.length<=1)return; record(); doc.pages.splice(i,1); if(doc.pageIndex>=doc.pages.length) doc.pageIndex=doc.pages.length-1; activeId=null; render(); }
 
 /* ---------- style panel ---------- */
 function syncStylePanel(){
@@ -794,6 +888,7 @@ function syncStylePanel(){
   $('#stWeight').value=st.weight||''; $('#stItalic').classList.toggle('on',!!st.italic);
   $('#stColor').value=st.color||'#161616'; $('#stLS').value=st.ls||0; $('#stLSV').textContent=(st.ls||0);
   $('#stWS').value=st.ws||1; $('#stWSV').textContent=Math.round((st.ws||1)*100)+'%'; $('#stFx').value=b.fx||'none';
+  document.querySelectorAll('#stAlign button').forEach(x=>x.classList.toggle('on', x.dataset.v===(b.align||'')));
 }
 function setStyle(k,v){ const b=findB(activeId); if(!b) return; recordCoalesced('style:'+k); b.style=b.style||{}; if(v===''||v==null) delete b.style[k]; else b.style[k]=v; render(); }
 function syncImgPos(){ const p=$('#imgPos'); if(!p)return; const b=findB(activeId);
@@ -840,6 +935,7 @@ $('#blocks').addEventListener('click',async e=>{
   if(act){ const a=act.dataset.action, i=+act.dataset.i;
     if(a==='grip') return;
     if(a==='dup'){ duplicate(b); return; }
+    if(a==='copyto'){ openCopyTo(b,act); return; }
     if(a==='lock'){ record(); b.locked=!b.locked; return render(); }
     if(a==='del'){ record(); doc.blocks=doc.blocks.filter(x=>x.id!==b.id); if(activeId===b.id)activeId=null; return render(); }
     if(a==='addrow'){ record(); b.items.push({k:'',v:''}); return render(); }
@@ -960,6 +1056,7 @@ $('#stColor').addEventListener('input',e=>setStyle('color',e.target.value));
 $('#stLS').addEventListener('input',e=>{ $('#stLSV').textContent=e.target.value; setStyle('ls',+e.target.value); });
 $('#stWS').addEventListener('input',e=>{ $('#stWSV').textContent=Math.round(e.target.value*100)+'%'; setStyle('ws',+e.target.value); });
 $('#stFx').addEventListener('change',e=>{ const b=findB(activeId); if(!b)return; record(); b.fx=e.target.value; render(); });
+$('#stAlign').addEventListener('click',e=>{ const btn=e.target.closest('button'); if(!btn)return; const b=findB(activeId); if(!b)return; record(); b.align=(b.align===btn.dataset.v)?'':btn.dataset.v; render(); });
 $('#stReset').addEventListener('click',()=>{ const b=findB(activeId); if(!b)return; record(); b.style={}; b.fx='none'; render(); });
 $('#stItalic').onclick=()=>{ const b=findB(activeId); if(!b)return; record(); b.style=b.style||{}; b.style.italic=!b.style.italic; if(!b.style.italic) delete b.style.italic; render(); };
 $('#posX').addEventListener('input',e=>setPos('x',+e.target.value));
@@ -994,7 +1091,7 @@ $('#fmtbar').addEventListener('click',e=>{ const btn=e.target.closest('[data-fmt
 });
 
 // save / load / export
-$('#jsonBtn').addEventListener('click',()=>{ const name=(doc.blocks.find(b=>b.type==='identity')||{}).name||'character';
+$('#jsonBtn').addEventListener('click',()=>{ const name=charName();
   const blob=new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}); const a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download=name+'.receipt.json'; a.click(); URL.revokeObjectURL(a.href); });
 $('#importBtn').addEventListener('click',()=>$('#fileJson').click());
@@ -1068,12 +1165,36 @@ async function doExport(kind){
   }catch(e){ alert((kind==='copy'?'복사':'내보내기')+' 실패: '+(e&&e.message)); }
   finally{ btn.disabled=false; btn.textContent=old; $('#exportMenu').classList.remove('open'); }
 }
+async function exportHTML(){
+  const btn=$('#expHtml'); if(btn){ btn.disabled=true; btn.textContent='생성 중…'; }
+  try{
+    await document.fonts.ready;
+    const sheet=$('#sheet'); const prevIdx=doc.pageIndex, prevZoom=sheet.style.zoom;
+    const styleCSS=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+    const pagesHTML=[]; const fontSet=new Set();
+    for(let i=0;i<doc.pages.length;i++){ doc.pageIndex=i; render(); sheet.style.zoom='';
+      const clone=sheet.cloneNode(true); clone.classList.add('exporting'); clone.style.zoom='';
+      clone.querySelectorAll('.block-tools,.addbtn,.imgctrls,.rellink,.statmode,.divctrls,.px,.gtoggle').forEach(el=>el.remove());
+      clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+      if(!doc.page.paperTexture){ const g=clone.querySelector('.grain'); if(g)g.remove(); }
+      pagesHTML.push(clone.outerHTML);
+      try{ fontSet.add(await buildFontEmbedCSS(sheet)); }catch(_){}
+    }
+    doc.pageIndex=prevIdx; render(); sheet.style.zoom=prevZoom;
+    const fonts=[...fontSet].join('\n');
+    const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(charName())}</title><style>${styleCSS}\n${fonts}\nhtml,body{height:auto!important;overflow:auto!important}\nbody{background:#e6e6e6;margin:0;display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px;font-family:'Pretendard',sans-serif}</style></head><body>${pagesHTML.join('')}</body></html>`;
+    const blob=new Blob([html],{type:'text/html'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=charName()+'.html'; a.click(); URL.revokeObjectURL(a.href);
+    toast('웹페이지(HTML)로 저장했어요 — 누구나 열 수 있습니다.');
+  }catch(e){ alert('HTML 내보내기 실패: '+(e&&e.message)); }
+  finally{ const b=$('#expHtml'); if(b){ b.disabled=false; b.textContent='웹페이지(HTML)로 저장'; } $('#exportMenu').classList.remove('open'); }
+}
 function syncExportMenu(){ const o=expOpt(); document.querySelectorAll('#exportMenu .seg').forEach(seg=>{ const k=seg.dataset.opt; seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on', String(o[k])===b.dataset.v)); }); $('#expTransparent').classList.toggle('on',!!o.transparent); }
 $('#exportBtn').addEventListener('click',e=>{ e.stopPropagation(); const m=$('#exportMenu'); m.classList.toggle('open'); if(m.classList.contains('open')) syncExportMenu(); });
 $('#exportMenu').addEventListener('click',e=>{ e.stopPropagation(); const seg=e.target.closest('.seg button'); if(seg){ const k=seg.closest('.seg').dataset.opt; doc.page.export=doc.page.export||{}; doc.page.export[k]= k==='scale'?+seg.dataset.v:seg.dataset.v; syncExportMenu(); save(); return; } });
 $('#expTransparent').addEventListener('click',()=>{ doc.page.export=doc.page.export||{}; doc.page.export.transparent=!doc.page.export.transparent; syncExportMenu(); save(); });
 $('#expSave').addEventListener('click',()=>doExport('save'));
 $('#expCopy').addEventListener('click',()=>doExport('copy'));
+$('#expHtml').addEventListener('click',exportHTML);
 document.addEventListener('click',()=>$('#exportMenu').classList.remove('open'));
 
 // canvas zoom + editor dark mode
@@ -1087,7 +1208,19 @@ function applyDark(){ document.body.dataset.ui=uiDark?'dark':''; const b=$('#dar
 $('#darkToggle').addEventListener('click',()=>{ uiDark=!uiDark; applyDark(); });
 
 // deselect on stage bg click
-$('.stage').addEventListener('mousedown',e=>{ if(e.target.classList.contains('stage')){ activeId=null; render(); }});
+$('.stage').addEventListener('mousedown',e=>{ if(e.target.classList.contains('stage')||e.target.classList.contains('stagewrap')){ activeId=null; render(); }});
+$('#pagebar').addEventListener('click',e=>{ const dp=e.target.closest('[data-delpage]'); if(dp){ e.stopPropagation(); delPage(+dp.dataset.delpage); return; } if(e.target.closest('#addPage')){ addPage(); return; } const pt=e.target.closest('[data-page]'); if(pt) switchPage(+pt.dataset.page); });
+// mobile: rail drawer
+$('#railToggle').addEventListener('click',e=>{ e.stopPropagation(); $('.rail').classList.toggle('open'); });
+$('.stage').addEventListener('click',()=>{ const r=$('.rail'); if(r&&r.classList.contains('open')&&window.innerWidth<=900) r.classList.remove('open'); });
+// touch/pen block reorder (HTML5 DnD doesn't fire on touch)
+$('#blocks').addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse')return; const g=e.target.closest('[data-action=grip]'); if(!g)return; const blk=g.closest('.block'); const b=findB(blk.dataset.id); if(!b||b.locked)return; e.preventDefault();
+  dragId=blk.dataset.id; blk.classList.add('dragging');
+  const move=ev=>{ const el=document.elementFromPoint(ev.clientX,ev.clientY); const t=el&&el.closest('.block'); document.querySelectorAll('.block').forEach(x=>x.classList.remove('drop-above','drop-below')); if(t&&t.dataset.id!==dragId){ const r=t.getBoundingClientRect(); t.classList.add((ev.clientY-r.top)>r.height/2?'drop-below':'drop-above'); } };
+  const up=ev=>{ document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up); const el=document.elementFromPoint(ev.clientX,ev.clientY); const t=el&&el.closest('.block'); document.querySelectorAll('.block').forEach(x=>x.classList.remove('dragging','drop-above','drop-below'));
+    if(t&&t.dataset.id!==dragId){ record(); const r=t.getBoundingClientRect(); const below=(ev.clientY-r.top)>r.height/2; const from=doc.blocks.findIndex(x=>x.id===dragId); const moved=doc.blocks.splice(from,1)[0]; let to=doc.blocks.findIndex(x=>x.id===t.dataset.id); if(below)to++; doc.blocks.splice(to,0,moved); render(); } dragId=null; };
+  document.addEventListener('pointermove',move); document.addEventListener('pointerup',up);
+});
 
 $('#undoBtn').onclick=undo; $('#redoBtn').onclick=redo;
 document.addEventListener('keydown',e=>{
@@ -1100,7 +1233,7 @@ document.addEventListener('keydown',e=>{
   if((e.key==='Delete'||e.key==='Backspace') && !editing && activeId){ e.preventDefault(); record(); doc.blocks=doc.blocks.filter(x=>x.id!==activeId); activeId=null; render(); }
 });
 buildSwatches();
-$('#newChar').onclick=openTemplates; $('#dupChar').onclick=dupChar; $('#fullBackup').onclick=fullBackup;
+$('#newChar').onclick=openTemplates; $('#dupChar').onclick=dupChar; $('#fullBackup').onclick=fullBackup; $('#snapBtn').onclick=openSnapshots;
 $('#charList').addEventListener('click',async e=>{ const del=e.target.closest('[data-del]'); if(del){ e.stopPropagation(); await deleteChar(del.dataset.del); return; } const row=e.target.closest('.charrow'); if(row) switchChar(row.dataset.id); });
 applyDark();
 (async()=>{ await load(); render(); refreshCharList(); applyZoom(); })();
