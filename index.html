@@ -128,9 +128,13 @@
   .exporting [contenteditable][data-ph]:empty:before{ content:''; }
 
   /* editable comfort */
-  .text .body{ display:block; width:100%; min-height:1.8em; resize:both; overflow:auto; }
+  [contenteditable]:hover{ background:rgba(120,150,200,.06); border-radius:2px; }
+  .exporting [contenteditable]:hover{ background:none; }
+  .text .body{ display:block; width:100%; min-height:2.4em; resize:both; overflow:auto; padding:2px 3px; }
+  .text .body:focus{ outline:1px dashed rgba(120,150,200,.5); outline-offset:2px; }
   .tagline{ display:block; }
-  .exporting .text .body{ resize:none; overflow:visible; }
+  .exporting .text .body{ resize:none; overflow:visible; padding:0; }
+  .exporting .text .body:focus{ outline:none; }
 
   /* portrait dropzone */
   .portrait{ position:relative; overflow:hidden; background:#e8e8e8; display:flex; align-items:center; justify-content:center; color:#999; }
@@ -194,22 +198,27 @@
   .sheet[data-theme=manga] .quote .src{ display:block; font-size:11px; color:#666; margin-top:5px; }
 
   /* ============ THEME: COLLAGE ============ */
-  .sheet[data-theme=collage]{ --paper:#E9E9E9; --ink:#141414; --mut:#6a6a6a; padding:40px 36px;
+  .sheet[data-theme=collage]{ --paper:#E9E9E9; --ink:#141414; --mut:#6a6a6a; --card:#F2F1EC; --card2:#E7E2D7; --card3:#F8F7F3; --cardsh:6px 6px 0 rgba(20,20,20,.20); --tape:rgba(30,30,28,.40); padding:40px 36px;
     background-color:#E9E9E9; background-image:linear-gradient(#D9D9D9 1px,transparent 1px),linear-gradient(90deg,#D9D9D9 1px,transparent 1px),radial-gradient(rgba(20,20,20,.05) 1px,transparent 1.4px); background-size:54px 54px,54px 54px,4px 4px; }
-  .sheet[data-theme=collage][data-mood=chic]{ --paper:#ECECEC; --ink:#222; --mut:#8a8a8a; background-image:radial-gradient(rgba(20,20,20,.04) 1px,transparent 1.3px); background-size:3px 3px; padding:34px 40px; }
+  .sheet[data-theme=collage][data-mood=chic]{ --paper:#ECECEC; --ink:#222; --mut:#8a8a8a; --card:#ECEAE4; --card2:#E4E1D9; --card3:#F4F3EF; --cardsh:3px 4px 0 rgba(20,20,20,.09); --tape:rgba(120,116,105,.16); background-image:radial-gradient(rgba(20,20,20,.04) 1px,transparent 1.3px); background-size:3px 3px; padding:34px 40px; }
   .sheet[data-theme=collage] .cropmark{ display:block; border:0 solid var(--ink); }
   .sheet[data-theme=collage] .cm-tl{ top:14px; left:14px; border-left-width:1.5px; border-top-width:1.5px; }
   .sheet[data-theme=collage] .cm-tr{ top:14px; right:14px; border-right-width:1.5px; border-top-width:1.5px; }
   .sheet[data-theme=collage] .cm-bl{ bottom:14px; left:14px; border-left-width:1.5px; border-bottom-width:1.5px; }
   .sheet[data-theme=collage] .cm-br{ bottom:14px; right:14px; border-right-width:1.5px; border-bottom-width:1.5px; }
   .sheet[data-theme=collage] .blocks{ display:flex; flex-direction:column; gap:22px; padding:6px 10px; }
-  .sheet[data-theme=collage] .block{ background:#F4F4F4; border:.5px solid #E2E2E2; padding:15px 16px; box-shadow:0 4px 12px rgba(0,0,0,.10); }
-  .sheet[data-theme=collage] .block:before{ content:''; position:absolute; top:-9px; left:26px; width:66px; height:20px; background:rgba(90,90,90,.20); transform:rotate(-3deg); }
+  .sheet[data-theme=collage] .block{ background:transparent; border:none; box-shadow:none; padding:16px 18px 17px; }
+  .sheet[data-theme=collage] .block:before{ content:''; position:absolute; z-index:-1; inset:-4px -5px -6px -4px; background:var(--card); box-shadow:var(--cardsh); clip-path:polygon(0% 3%,8% 0%,18% 3%,30% 1%,42% 3%,54% 0%,66% 3%,78% 1%,90% 3%,100% 2%,98% 20%,100% 42%,98% 64%,100% 84%,98% 97%,90% 100%,78% 98%,66% 100%,54% 98%,42% 100%,30% 98%,18% 100%,8% 98%,0% 99%,2% 78%,0% 56%,2% 34%,0% 16%); }
+  .sheet[data-theme=collage] .block:nth-of-type(3n):before{ background:var(--card2); }
+  .sheet[data-theme=collage] .block:nth-of-type(3n+1):before{ background:var(--card3); }
+  .sheet[data-theme=collage] .block:after{ content:''; position:absolute; z-index:2; top:-10px; left:24px; width:74px; height:22px; background:var(--tape); transform:rotate(-4deg); clip-path:polygon(4% 0,0 30%,4% 55%,0 80%,4% 100%,96% 100%,100% 78%,96% 52%,100% 26%,96% 0); box-shadow:0 1px 2px rgba(0,0,0,.10); }
   .sheet[data-theme=collage] .block[data-type=identity]{ background:transparent; border:none; box-shadow:none; padding:0; }
-  .sheet[data-theme=collage] .block[data-type=identity]:before{ display:none; }
+  .sheet[data-theme=collage] .block[data-type=identity]:before,.sheet[data-theme=collage] .block[data-type=identity]:after,.sheet[data-theme=collage] .block[data-type=divider]:before,.sheet[data-theme=collage] .block[data-type=divider]:after{ display:none; }
   .sheet[data-theme=collage] .idw{ display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:start; }
-  .sheet[data-theme=collage] .portrait{ width:150px; height:186px; border:.5px solid #141414; box-shadow:0 5px 14px rgba(0,0,0,.18); }
-  .sheet[data-theme=collage][data-mood=intense] .portrait{ filter:contrast(1.06); }
+  .sheet[data-theme=collage] .portrait{ position:relative; width:150px; height:186px; border:5px solid var(--card3); box-shadow:0 5px 14px rgba(0,0,0,.18); background:#dcdcdc; }
+  .sheet[data-theme=collage][data-mood=intense] .portrait{ filter:contrast(1.12) saturate(.92); box-shadow:6px 6px 0 var(--accent),0 0 0 1px var(--ink); }
+  .sheet[data-theme=collage][data-mood=intense] .portrait:after{ content:''; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(circle,rgba(18,18,18,.5) 1px,transparent 1.5px); background-size:4px 4px; mix-blend-mode:multiply; opacity:.5; }
+  .sheet[data-theme=collage] .portrait.noframe:after{ display:none; }
   .sheet[data-theme=collage] .kicker{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.22em; color:var(--accent); }
   .sheet[data-theme=collage] .name{ font-family:'Black Han Sans',sans-serif; font-size:44px; line-height:.95; background:var(--accent); color:var(--paper); display:inline-block; padding:4px 12px 6px; box-shadow:3px 4px 0 rgba(25,25,25,.82); transform:rotate(-2deg); margin:6px 0 10px; }
   .sheet[data-theme=collage][data-mood=chic] .name{ font-family:'Fraunces',serif; font-weight:600; background:transparent; color:var(--ink); box-shadow:none; transform:none; padding:0; font-size:42px; }
@@ -219,14 +228,30 @@
   .sheet[data-theme=collage] ul.kv{ list-style:none; margin:0; padding:0; font-size:13px; }
   .sheet[data-theme=collage] ul.kv li{ display:flex; justify-content:space-between; padding:5px 0; border-bottom:.5px dotted #cbcbcb; }
   .sheet[data-theme=collage] ul.kv .k{ color:var(--mut); } .sheet[data-theme=collage] ul.kv .v{ font-family:'Nanum Myeongjo',serif; font-weight:800; }
-  .sheet[data-theme=collage] .tags .tagchip{ display:inline-block; font-size:11px; color:#fff; background:var(--ink); padding:2px 9px; margin:0 5px 5px 0; }
+  .sheet[data-theme=collage] .tags .tagchip{ display:inline-block; font-size:11px; color:#fff; background:var(--ink); padding:2px 9px; margin:0 6px 6px 0; box-shadow:2px 2px 0 rgba(20,20,20,.16); }
   .sheet[data-theme=collage] .tags .tagchip:nth-child(odd){ background:var(--accent); }
-  .sheet[data-theme=collage][data-mood=chic] .tags .tagchip{ background:transparent; color:#444; border:.5px solid var(--accent); }
+  .sheet[data-theme=collage][data-mood=intense] .tags .tagchip:nth-child(3n){ transform:rotate(-3deg); }
+  .sheet[data-theme=collage][data-mood=intense] .tags .tagchip:nth-child(3n+2){ transform:rotate(2deg); }
+  .sheet[data-theme=collage][data-mood=chic] .tags .tagchip{ background:transparent; color:#444; border:.5px solid var(--accent); box-shadow:none; transform:none; }
   .sheet[data-theme=collage] .text .body{ font-family:'Gothic A1',sans-serif; font-size:13px; line-height:1.75; }
   .sheet[data-theme=collage][data-mood=chic] .text .body{ font-family:'Nanum Myeongjo',serif; }
   .sheet[data-theme=collage] .quote{ font-family:'Anton',sans-serif; font-size:24px; line-height:1.05; color:transparent; -webkit-text-stroke:1.1px var(--ink); }
   .sheet[data-theme=collage][data-mood=chic] .quote{ font-family:'Fraunces',serif; font-style:italic; font-size:19px; color:var(--ink); -webkit-text-stroke:0; }
   .sheet[data-theme=collage] .quote .src{ display:block; font-family:'Space Mono',monospace; font-size:10px; color:var(--accent); -webkit-text-stroke:0; margin-top:6px; }
+  /* ---- collage ephemera kit ---- */
+  .collage-orn{ display:none; }
+  .sheet[data-theme=collage] .collage-orn{ display:block; }
+  .sheet[data-theme=collage] .collage-orn>*{ position:absolute; pointer-events:none; z-index:6; }
+  .collage-orn .orn-reg{ top:12px; right:46px; }
+  .collage-orn .orn-barcode{ bottom:22px; left:30px; width:132px; height:30px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px,var(--ink) 13px 17px,transparent 17px 19px,var(--ink) 19px 20px,transparent 20px 24px); }
+  .collage-orn .orn-barnum{ bottom:10px; left:30px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.16em; color:var(--mut); }
+  .collage-orn .orn-iso{ bottom:22px; left:176px; display:flex; height:13px; width:116px; box-shadow:0 0 0 1px rgba(20,20,20,.25); }
+  .collage-orn .orn-iso span{ flex:1; }
+  .collage-orn .orn-spot{ bottom:10px; left:176px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.12em; color:var(--mut); }
+  .collage-orn .orn-stamp{ bottom:36px; right:28px; transform:rotate(-8deg); border:2.5px solid var(--accent); color:var(--accent); font-family:'Archivo',sans-serif; font-weight:900; font-size:12px; letter-spacing:.05em; text-align:center; padding:6px 9px; opacity:.82; box-shadow:0 0 0 1px var(--accent) inset; line-height:1; }
+  .collage-orn .orn-stamp small{ display:block; font-size:7.5px; letter-spacing:.2em; margin-top:2px; }
+  .sheet[data-theme=collage][data-mood=chic] .collage-orn .orn-stamp,.sheet[data-theme=collage][data-mood=chic] .collage-orn .orn-barcode{ opacity:.45; }
+  .sheet[data-theme=collage][data-mood=intense] .name{ box-shadow:4px 5px 0 rgba(20,20,20,.9); letter-spacing:-.01em; }
 
   /* ===== crop modal ===== */
   .cropov{ position:fixed; inset:0; background:rgba(0,0,0,.62); z-index:10000; display:flex; align-items:center; justify-content:center; }
@@ -428,7 +453,7 @@
 
       <div class="sec">
         <h3>지면 옵션</h3>
-        <div class="field"><label>지면 너비</label><input type="range" id="pageW" min="520" max="960" value="720"><span class="mono" id="pageWV" style="font-size:11px">720</span></div>
+        <div class="field"><label>지면 너비</label><input type="range" id="pageW" min="480" max="1100" value="720"><span class="mono" id="pageWV" style="font-size:11px">720</span></div>
         <div class="field"><label>종이 질감 (사진 위에도)</label><button class="switch" id="paperSwitch" aria-label="종이 질감"></button></div>
         <div class="field" id="paperIntRow" style="display:none"><label>질감 강도</label><input type="range" id="paperInt" min="0" max="100" value="60"></div>
         <div class="hint">사진은 우하단 <b>흑백/크롭/투명</b> 버튼으로 조절합니다.</div>
@@ -452,10 +477,12 @@
 
       <div class="sec imgpos dim" id="imgPos">
         <h3>이미지 위치 · 확대</h3>
+        <div class="field"><label>정렬</label><span class="aseg" id="imgAlign"><button data-v="left">좌</button><button data-v="center">가운데</button><button data-v="right">우</button></span></div>
         <div class="field"><label>가로</label><input type="range" id="posX" min="0" max="100" value="50"></div>
         <div class="field"><label>세로</label><input type="range" id="posY" min="0" max="100" value="50"></div>
         <div class="field"><label>확대</label><input type="range" id="posZoom" min="1" max="3" step="0.05" value="1"></div>
-        <div class="hint">인물/이미지 블록 선택 시 프레임 안에서 사진을 옮기고 확대합니다(비파괴).</div>
+        <button class="btn" id="imgReset" style="width:100%;justify-content:center;margin-top:2px">이미지 크기 초기화</button>
+        <div class="hint">인물/이미지 블록 선택 시 프레임 안에서 사진을 옮기고 확대·정렬합니다(비파괴).</div>
       </div>
     </aside>
 
@@ -464,6 +491,7 @@
         <div class="pagebar" id="pagebar"></div>
         <div class="sheet" id="sheet" data-theme="collage" data-mood="intense">
           <div class="cropmark cm-tl"></div><div class="cropmark cm-tr"></div><div class="cropmark cm-bl"></div><div class="cropmark cm-br"></div>
+          <div class="collage-orn" aria-hidden="true"><svg class="orn-reg" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M15 1v28M1 15h28" stroke="var(--ink)" stroke-width="1"/><circle cx="15" cy="15" r="3.6" fill="none" stroke="var(--accent)" stroke-width="1.6"/></svg><div class="orn-barcode"></div><div class="orn-barnum">8 809216 002167</div><div class="orn-iso"><span style="background:var(--ink)"></span><span style="background:#4a4a4a"></span><span style="background:#8a8a8a"></span><span style="background:#c7c7c7"></span><span style="background:var(--accent)"></span></div><div class="orn-spot" id="ornSpot">SPOT ▮ #2C2A28</div><div class="orn-stamp">CONFIDENTIAL<small>ARCHIVE ／ 2026</small></div></div>
           <div class="blocks" id="blocks"></div>
           <div class="grain" id="grain"></div>
         </div>
@@ -490,8 +518,9 @@ const KO=['Pretendard','Noto Sans KR','Gothic A1','IBM Plex Sans KR','Nanum Goth
 const EN=['Archivo','Space Grotesk','Anton','Bebas Neue','Syne','Unbounded','Fraunces','Newsreader','Instrument Serif','Pirata One','Space Mono','IBM Plex Mono'];
 const COLORS=[['버밀리온','#E0503A'],['브릭','#A63D2E'],['옥스블러드','#772A28'],['코랄','#E27A5A'],['테라코타','#C4663B'],['러스트','#B5602F'],['앰버','#D98A34'],['머스터드','#C6A02C'],['카멜','#A97C4F'],['메리골드','#DFA92E'],['올리브','#7A7A33'],['모스','#5E6B4A'],['세이지','#869179'],['포레스트','#2E5540'],['에메랄드','#1F6E5A'],['틸','#1F776F'],['페트롤','#2A5E67'],['슬레이트블루','#4C6684'],['데님','#5E7C97'],['코발트','#2E4DA8'],['네이비','#2A3960'],['인디고','#3B3A6B'],['오베르진','#563A57'],['플럼','#79406A'],['모브','#8A6A7C'],['더스티로즈','#B76E78'],['블러시','#CE8C8C'],['토프','#8A7A66'],['차콜','#2C2A28'],['잉크블루','#28323C']];
 
-const KV_PRESETS=['나이','생일','키','체중','성별','종족','국적','직업','소속','출신','혈액형','MBTI','성향','별명','1인칭','좋아하는 색'];
+const KV_PRESETS=['나이','생일','키','체중','성별','종족','국적','직업','소속','출신','거주','혈액형','1인칭','2인칭','강점','약점','좋아하는 것','싫어하는 것','취미'];
 const TAG_PRESETS=['좋아하는 것','싫어하는 것','취미','특기','못하는 것','좋아하는 음식','성격','버릇','장점','단점'];
+const TEXT_SEL='.name,.tagline,.kicker,.body,.qt,.src,.k,.v,.tagchip,.blabel,.sl,.sv,.rn,.rr,.rnote,.tw,.tt,.pll,.bgmt,.bgma';
 
 let doc, activeId=null, saveT=null, dragId=null, charCache=[];
 
@@ -541,8 +570,10 @@ function emptyDoc(){
     pageIndex:0,
     pages:[{ id:uid(), blocks:[
       {id:uid(),type:'identity',kicker:'',name:'',tagline:'',portraitOrig:null,portraitColor:null,portraitGray:null,grayscale:true,frame:true,style:{},fx:'none'},
-      {id:uid(),type:'keyValue',label:'',items:[{k:'',v:''},{k:'',v:''}],style:{},fx:'none'},
-      {id:uid(),type:'text',label:'',body:'',style:{},fx:'none'}
+      {id:uid(),type:'keyValue',label:'',items:[{k:'',v:''},{k:'',v:''},{k:'',v:''}],style:{},fx:'none'},
+      {id:uid(),type:'tags',label:'',items:[''],style:{},fx:'none'},
+      {id:uid(),type:'text',label:'',body:'',style:{},fx:'none'},
+      {id:uid(),type:'quote',text:'',source:'',style:{},fx:'none'}
     ]}] });
 }
 function normalize(d){
@@ -665,7 +696,8 @@ async function openSnapshots(){ await saveNow(); let snaps=[]; try{ snaps=await 
   });
 }
 const findB = id => doc.blocks.find(b=>b.id===id);
-const seedRot = id => { let h=0; for(const c of id) h=(h*31+c.charCodeAt(0))|0; return ((h%70)/10)-3.5; };
+const seedNum = id => { let h=0; for(const c of (id||'')) h=(h*31+c.charCodeAt(0))|0; return Math.abs(h); };
+const seedRot = id => { const h=seedNum(id); if((doc.theme&&doc.theme.mood)==='chic') return (h%24)/10-1.2; let r=(h%50)/10-2.5; if(h%7===0) r = r>=0? r+3.2 : r-3.2; return r; };
 
 /* ---------- image ---------- */
 function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; }); }
@@ -727,7 +759,6 @@ function applyStyle(el,st){ if(!st) return; const s=el.style;
   if(st.italic) s.fontStyle='italic';
   if(st.color) s.color=st.color;
   if(st.ls!=null) s.letterSpacing=st.ls+'em';
-  if(st.ws!=null && st.ws!==1){ s.display='inline-block'; s.transformOrigin='left'; s.transform=`scaleX(${st.ws})`; }
 }
 function esc(t){ return (t+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function sanitizeHTML(html){ const tpl=document.createElement('template'); tpl.innerHTML=String(html||'');
@@ -756,7 +787,8 @@ function portraitHTML(b){
       <button data-action="crop">크롭</button>
       <button data-action="frame">${b.frame===false?'프레임':'투명'}</button>
     </div>`:'';
-  return `<div class="portrait${b.frame===false?' noframe':''}" data-action="pickimg">${inner}${ctrls}</div>`;
+  const am=b.imgAlign; const mstyle = am==='center'?'margin-left:auto;margin-right:auto;':am==='right'?'margin-left:auto;':am==='left'?'margin-right:auto;':'';
+  return `<div class="portrait${b.frame===false?' noframe':''}"${mstyle?` style="${mstyle}"`:''} data-action="pickimg">${inner}${ctrls}</div>`;
 }
 function fxClass(b){ return (b.fx&&b.fx!=='none')? ' fx-'+b.fx : ''; }
 function radarSVG(stats){
@@ -787,7 +819,7 @@ function relationGraphSVG(b){
 function renderBlock(b){
   const wrap=document.createElement('div');
   wrap.className='block'+(b.id===activeId?' active':'')+(b.locked?' locked':''); wrap.dataset.type=b.type; wrap.dataset.id=b.id;
-  if(doc.theme.preset==='collage' && b.type!=='identity'){ wrap.style.transform=`rotate(${seedRot(b.id).toFixed(2)}deg)`; wrap.style.margin=(seedRot(b.id)>0?'0 0 0 12px':'0 12px 0 0'); }
+  if(doc.theme.preset==='collage' && b.type!=='identity'){ const r=seedRot(b.id); const h=seedNum(b.id); const ty=((h>>3)%7)-3; const mx=(doc.theme.mood==='chic')?6:11; wrap.style.transform=`rotate(${r.toFixed(2)}deg) translateY(${ty}px)`; wrap.style.margin=(r>0?`0 0 0 ${mx}px`:`0 ${mx}px 0 0`); }
   if(b.align) wrap.style.textAlign=b.align;
   const fx=fxClass(b); let html='';
   if(b.type==='identity'){
@@ -847,8 +879,11 @@ function renderBlock(b){
       <button data-action="copyto" title="다른 캐릭터로 복사">⇉</button>
       <button data-action="del" title="삭제">✕</button>
     </div>` + html;
+  const st=b.style||{};
   const prim = wrap.querySelector('.name,.body,.qt,.tagline');
-  if(prim && b.type!=='keyValue') applyStyle(prim,b.style);
+  if(prim){ applyStyle(prim,st); if(st.ws&&st.ws!==1){ prim.style.display='inline-block'; prim.style.transformOrigin='left'; prim.style.transform='scaleX('+st.ws+')'; } }
+  else wrap.querySelectorAll(TEXT_SEL).forEach(el=>applyStyle(el,st));
+  if(st.font||st.color) wrap.querySelectorAll(TEXT_SEL).forEach(el=>{ if(st.font)el.style.fontFamily="'"+st.font+"'"; if(st.color)el.style.color=st.color; });
   return wrap;
 }
 
@@ -857,6 +892,7 @@ function render(){
   const sheet=$('#sheet'); sheet.dataset.theme=doc.theme.preset||'collage';
   sheet.dataset.mood=doc.theme.mood||'intense';
   sheet.style.setProperty('--accent',doc.theme.accent||'#2C2A28');
+  { const os=$('#ornSpot'); if(os) os.textContent='SPOT ▮ '+(doc.theme.accent||'#2C2A28'); }
   sheet.style.width=(doc.page.width||720)+'px';
   const box=$('#blocks'); box.innerHTML='';
   doc.blocks.forEach(b=>box.appendChild(renderBlock(b)));
@@ -882,9 +918,10 @@ function delPage(i){ if(doc.pages.length<=1)return; record(); doc.pages.splice(i
 /* ---------- style panel ---------- */
 function syncStylePanel(){
   const p=$('#stylePanel'); const b=findB(activeId);
-  if(!b || !['identity','text','quote'].includes(b.type)){ p.classList.add('dim'); return; }
+  if(!b || b.type==='divider'){ p.classList.add('dim'); return; }
   p.classList.remove('dim'); const st=b.style||{};
-  $('#stFont').value=st.font||''; $('#stSize').value=st.size||16; $('#stSizeV').textContent=st.size||'—';
+  $('#stFont').value=st.font||''; $('#stFont').style.fontFamily = st.font? "'"+st.font+"'" : '';
+  $('#stSize').value=st.size||16; $('#stSizeV').textContent=st.size||'—';
   $('#stWeight').value=st.weight||''; $('#stItalic').classList.toggle('on',!!st.italic);
   $('#stColor').value=st.color||'#161616'; $('#stLS').value=st.ls||0; $('#stLSV').textContent=(st.ls||0);
   $('#stWS').value=st.ws||1; $('#stWSV').textContent=Math.round((st.ws||1)*100)+'%'; $('#stFx').value=b.fx||'none';
@@ -893,7 +930,8 @@ function syncStylePanel(){
 function setStyle(k,v){ const b=findB(activeId); if(!b) return; recordCoalesced('style:'+k); b.style=b.style||{}; if(v===''||v==null) delete b.style[k]; else b.style[k]=v; render(); }
 function syncImgPos(){ const p=$('#imgPos'); if(!p)return; const b=findB(activeId);
   if(!b || !(b.type==='identity'||b.type==='image') || !b.portraitColor){ p.classList.add('dim'); return; }
-  p.classList.remove('dim'); const pos=b.portraitPos||{x:50,y:50,zoom:1}; $('#posX').value=pos.x; $('#posY').value=pos.y; $('#posZoom').value=pos.zoom; }
+  p.classList.remove('dim'); const pos=b.portraitPos||{x:50,y:50,zoom:1}; $('#posX').value=pos.x; $('#posY').value=pos.y; $('#posZoom').value=pos.zoom;
+  document.querySelectorAll('#imgAlign button').forEach(x=>x.classList.toggle('on', x.dataset.v===(b.imgAlign||''))); }
 function setPos(k,v){ const b=findB(activeId); if(!b)return; recordCoalesced('pos:'+k); b.portraitPos=b.portraitPos||{x:50,y:50,zoom:1}; b.portraitPos[k]=v;
   const img=document.querySelector('#blocks .block[data-id="'+b.id+'"] .portrait img'); if(img){ const p=b.portraitPos; img.style.objectPosition=p.x+'% '+p.y+'%'; img.style.transform='scale('+p.zoom+')'; } save(); }
 function syncPreset(){ const p=$('#presetSec'); if(!p)return; const b=findB(activeId);
@@ -1040,14 +1078,15 @@ $('#paperInt').addEventListener('input',e=>{ recordCoalesced('paperInt'); doc.pa
 function loadFontPrefs(){ try{ return JSON.parse(localStorage.getItem('receipt:fonts'))||{fav:[],recent:[]}; }catch(e){ return {fav:[],recent:[]}; } }
 let fontPrefs=loadFontPrefs(); if(!Array.isArray(fontPrefs.fav))fontPrefs.fav=[]; if(!Array.isArray(fontPrefs.recent))fontPrefs.recent=[];
 function saveFontPrefs(){ try{ localStorage.setItem('receipt:fonts',JSON.stringify(fontPrefs)); }catch(e){} }
-function fontOptions(){ const o=['<option value="">테마 기본</option>'];
+function fontOptions(){ const opt=f=>`<option value="${esc(f)}" style="font-family:'${esc(f)}'">${esc(f)}</option>`;
+  const o=['<option value="">테마 기본</option>'];
   const top=[...new Set([...fontPrefs.fav,...fontPrefs.recent])].filter(Boolean);
-  if(top.length) o.push('<optgroup label="★ 즐겨찾기 · 최근">'+top.map(f=>`<option>${esc(f)}</option>`).join('')+'</optgroup>');
-  o.push('<optgroup label="한글">'+KO.map(f=>`<option>${f}</option>`).join('')+'</optgroup>');
-  o.push('<optgroup label="영문">'+EN.map(f=>`<option>${f}</option>`).join('')+'</optgroup>'); return o.join(''); }
+  if(top.length) o.push('<optgroup label="★ 즐겨찾기 · 최근">'+top.map(opt).join('')+'</optgroup>');
+  o.push('<optgroup label="한글">'+KO.map(opt).join('')+'</optgroup>');
+  o.push('<optgroup label="영문">'+EN.map(opt).join('')+'</optgroup>'); return o.join(''); }
 function rebuildFontSelect(){ const cur=$('#stFont').value; $('#stFont').innerHTML=fontOptions(); $('#stFont').value=cur; }
 $('#stFont').innerHTML=fontOptions();
-$('#stFont').addEventListener('change',e=>{ const v=e.target.value; if(v){ fontPrefs.recent=[v,...fontPrefs.recent.filter(f=>f!==v)].slice(0,6); saveFontPrefs(); rebuildFontSelect(); $('#stFont').value=v; } setStyle('font',v); });
+$('#stFont').addEventListener('change',e=>{ const v=e.target.value; $('#stFont').style.fontFamily=v?"'"+v+"'":''; if(v){ fontPrefs.recent=[v,...fontPrefs.recent.filter(f=>f!==v)].slice(0,6); saveFontPrefs(); rebuildFontSelect(); $('#stFont').value=v; } setStyle('font',v); });
 $('#favFont').addEventListener('click',()=>{ const v=$('#stFont').value; if(!v){ toast('폰트를 먼저 고르세요.'); return; } const on=fontPrefs.fav.includes(v);
   fontPrefs.fav = on? fontPrefs.fav.filter(f=>f!==v) : [v,...fontPrefs.fav].slice(0,10); saveFontPrefs(); rebuildFontSelect(); $('#stFont').value=v; toast(on?'즐겨찾기 해제':'즐겨찾기 추가'); });
 $('#stSize').addEventListener('input',e=>{ $('#stSizeV').textContent=e.target.value; setStyle('size',+e.target.value); });
@@ -1062,6 +1101,8 @@ $('#stItalic').onclick=()=>{ const b=findB(activeId); if(!b)return; record(); b.
 $('#posX').addEventListener('input',e=>setPos('x',+e.target.value));
 $('#posY').addEventListener('input',e=>setPos('y',+e.target.value));
 $('#posZoom').addEventListener('input',e=>setPos('zoom',+e.target.value));
+$('#imgAlign').addEventListener('click',e=>{ const btn=e.target.closest('button'); if(!btn)return; const b=findB(activeId); if(!b)return; record(); b.imgAlign=(b.imgAlign===btn.dataset.v)?'':btn.dataset.v; render(); });
+$('#imgReset').addEventListener('click',()=>{ const b=findB(activeId); if(!b)return; record(); b.portraitPos={x:50,y:50,zoom:1}; render(); });
 $('#presetChips').addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(!c)return; const b=findB(activeId); if(!b)return; record();
   if(b.type==='keyValue'){ b.items=b.items||[]; b.items.push({k:c.dataset.v,v:''}); } else if(b.type==='tags'){ b.label=c.dataset.v; } render(); });
 $('#eyedrop').addEventListener('click',async ()=>{
