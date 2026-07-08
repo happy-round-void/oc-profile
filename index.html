@@ -252,6 +252,16 @@
   .collage-orn .orn-stamp small{ display:block; font-size:7.5px; letter-spacing:.2em; margin-top:2px; }
   .sheet[data-theme=collage][data-mood=chic] .collage-orn .orn-stamp,.sheet[data-theme=collage][data-mood=chic] .collage-orn .orn-barcode{ opacity:.45; }
   .sheet[data-theme=collage][data-mood=intense] .name{ box-shadow:4px 5px 0 rgba(20,20,20,.9); letter-spacing:-.01em; }
+  /* zerography (photocopy degradation) — intense toggle */
+  .sheet[data-theme=collage][data-xerox="1"] .portrait img,.sheet[data-theme=collage][data-xerox="1"] .galitem img{ filter:grayscale(1) contrast(2.5) brightness(1.12); }
+  .sheet[data-theme=collage][data-xerox="1"] .portrait{ box-shadow:5px 5px 0 rgba(20,20,20,.92),0 0 0 1px var(--ink); }
+  .sheet[data-theme=collage][data-xerox="1"] .portrait:after{ background-image:radial-gradient(circle,rgba(15,15,15,.75) .8px,transparent 1.2px),radial-gradient(circle,rgba(15,15,15,.55) .6px,transparent 1px); background-size:3px 3px,7px 5px; background-position:0 0,2px 3px; opacity:.62; }
+  /* marker annotation + connector — intense toggle (accent-colored via mask) */
+  .sheet[data-theme=collage][data-marker="1"] .blabel{ position:relative; }
+  .sheet[data-theme=collage][data-marker="1"] .blabel:after{ content:''; display:block; height:7px; margin-top:3px; background-color:var(--accent); -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='150'%20height='7'%3E%3Cpath%20d='M2%204C34%201%2060%207%2088%203%20112%201%20134%206%20148%203'%20stroke='black'%20stroke-width='2.4'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") left center/150px 7px no-repeat; mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='150'%20height='7'%3E%3Cpath%20d='M2%204C34%201%2060%207%2088%203%20112%201%20134%206%20148%203'%20stroke='black'%20stroke-width='2.4'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") left center/150px 7px no-repeat; }
+  .sheet[data-theme=collage][data-marker="1"] .name{ position:relative; }
+  .sheet[data-theme=collage][data-marker="1"] .name:after{ content:''; position:absolute; left:-12px; right:-16px; top:-9px; bottom:-9px; pointer-events:none; background-color:var(--accent); -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='96'%3E%3Cpath%20d='M120%206C60%202%2016%2014%2012%2046%209%2078%2078%2092%20150%2086%20206%2081%20216%2052%20200%2028'%20stroke='black'%20stroke-width='3'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat; mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='96'%3E%3Cpath%20d='M120%206C60%202%2016%2014%2012%2046%209%2078%2078%2092%20150%2086%20206%2081%20216%2052%20200%2028'%20stroke='black'%20stroke-width='3'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+  .sheet[data-theme=collage][data-marker="1"] .block[data-type=identity]:after{ display:block; content:''; position:absolute; left:62px; bottom:-19px; width:26px; height:30px; z-index:3; pointer-events:none; background-color:var(--accent); -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='30'%3E%3Cpath%20d='M13%202C9%2010%2017%2016%2012%2028M12%2028l-6-7M12%2028l6-8'%20stroke='black'%20stroke-width='2.6'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='30'%3E%3Cpath%20d='M13%202C9%2010%2017%2016%2012%2028M12%2028l-6-7M12%2028l6-8'%20stroke='black'%20stroke-width='2.6'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
 
   /* ===== crop modal ===== */
   .cropov{ position:fixed; inset:0; background:rgba(0,0,0,.62); z-index:10000; display:flex; align-items:center; justify-content:center; }
@@ -375,6 +385,10 @@
     <div class="moods" id="moods" style="display:none">
       <button class="mood" data-mood="intense">강렬</button>
       <button class="mood" data-mood="chic">시크</button>
+    </div>
+    <div class="moods" id="collageOpts" style="display:none">
+      <button class="mood" id="optXerox" title="복사기 열화 — 사진 고대비 + 토너 스페클">제로그래피</button>
+      <button class="mood" id="optMarker" title="손그림 마커 주석 · 커넥터">마커</button>
     </div>
     <span class="spacer"></span>
     <div class="zoomctl">
@@ -514,8 +528,8 @@ const $ = s => document.querySelector(s);
 const uid = () => 'b'+Math.random().toString(36).slice(2,9);
 const LS = 'receipt:doc';
 
-const KO=['Pretendard','Noto Sans KR','Gothic A1','IBM Plex Sans KR','Nanum Gothic','Gowun Dodum','Nanum Myeongjo','Gowun Batang','Song Myung','Hahmlet','Black Han Sans','Do Hyeon','Jua','Gugi','Gaegu','Nanum Pen Script','Gamja Flower'];
-const EN=['Archivo','Space Grotesk','Anton','Bebas Neue','Syne','Unbounded','Fraunces','Newsreader','Instrument Serif','Pirata One','Space Mono','IBM Plex Mono'];
+const KO=['Pretendard','Noto Sans KR','Gothic A1','IBM Plex Sans KR','Nanum Gothic','Gowun Dodum','Sunflower','Dongle','Stylish','Nanum Gothic Coding','Nanum Myeongjo','Gowun Batang','Song Myung','Hahmlet','Black Han Sans','Do Hyeon','Jua','Gugi','Gasoek One','Kirang Haerang','Yeon Sung','Cute Font','Gaegu','Nanum Pen Script','Gamja Flower','Poor Story','Hi Melody','Dokdo','Nanum Brush Script','Single Day'];
+const EN=['Archivo','Space Grotesk','Inter','Manrope','Work Sans','DM Sans','Sora','Anton','Bebas Neue','Syne','Unbounded','Oswald','Archivo Black','Big Shoulders Display','Bricolage Grotesque','Abril Fatface','Fraunces','Newsreader','Instrument Serif','Playfair Display','DM Serif Display','Libre Baskerville','Cormorant Garamond','Spectral','EB Garamond','Pirata One','Space Mono','IBM Plex Mono','JetBrains Mono','DM Mono'];
 const COLORS=[['버밀리온','#E0503A'],['브릭','#A63D2E'],['옥스블러드','#772A28'],['코랄','#E27A5A'],['테라코타','#C4663B'],['러스트','#B5602F'],['앰버','#D98A34'],['머스터드','#C6A02C'],['카멜','#A97C4F'],['메리골드','#DFA92E'],['올리브','#7A7A33'],['모스','#5E6B4A'],['세이지','#869179'],['포레스트','#2E5540'],['에메랄드','#1F6E5A'],['틸','#1F776F'],['페트롤','#2A5E67'],['슬레이트블루','#4C6684'],['데님','#5E7C97'],['코발트','#2E4DA8'],['네이비','#2A3960'],['인디고','#3B3A6B'],['오베르진','#563A57'],['플럼','#79406A'],['모브','#8A6A7C'],['더스티로즈','#B76E78'],['블러시','#CE8C8C'],['토프','#8A7A66'],['차콜','#2C2A28'],['잉크블루','#28323C']];
 
 const KV_PRESETS=['나이','생일','키','체중','성별','종족','국적','직업','소속','출신','거주','혈액형','1인칭','2인칭','강점','약점','좋아하는 것','싫어하는 것','취미'];
@@ -565,7 +579,7 @@ function bindDoc(d){
 function emptyDoc(){
   const now=new Date().toISOString();
   return bindDoc({ id:uid(), meta:{createdAt:now,updatedAt:now},
-    theme:{preset:'collage',mood:'intense',accent:'#2C2A28'},
+    theme:{preset:'collage',mood:'intense',accent:'#2C2A28',xerox:false,marker:false},
     page:{paperTexture:false,paperIntensity:0.6,width:720,export:{format:'png',scale:2,transparent:false,aspect:'auto'}},
     pageIndex:0,
     pages:[{ id:uid(), blocks:[
@@ -581,7 +595,7 @@ function normalize(d){
   if(!d.id) d.id=uid();
   d.meta=(d.meta&&typeof d.meta==='object')?d.meta:{};
   if(!d.meta.createdAt) d.meta.createdAt=new Date().toISOString();
-  d.theme=Object.assign({preset:'collage',mood:'intense',accent:'#2C2A28'}, d.theme&&typeof d.theme==='object'?d.theme:{});
+  d.theme=Object.assign({preset:'collage',mood:'intense',accent:'#2C2A28',xerox:false,marker:false}, d.theme&&typeof d.theme==='object'?d.theme:{});
   if(!['catalog','manga','collage'].includes(d.theme.preset)) d.theme.preset='collage';
   d.page=Object.assign({paperTexture:false,paperIntensity:0.6,width:720}, d.page&&typeof d.page==='object'?d.page:{});
   d.page.width=Math.max(400,Math.min(1200,+d.page.width||720));
@@ -899,6 +913,7 @@ function render(){
   const g=$('#grain'); g.style.opacity = doc.page.paperTexture? (doc.page.paperIntensity!=null?doc.page.paperIntensity:0.6):0;
   document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.theme===doc.theme.preset));
   $('#moods').style.display = doc.theme.preset==='collage'?'flex':'none';
+  { const intense=doc.theme.preset==='collage'&&(doc.theme.mood||'intense')!=='chic'; $('#collageOpts').style.display=intense?'flex':'none'; $('#optXerox').classList.toggle('on',!!doc.theme.xerox); $('#optMarker').classList.toggle('on',!!doc.theme.marker); sheet.dataset.xerox=(intense&&doc.theme.xerox)?'1':''; sheet.dataset.marker=(intense&&doc.theme.marker)?'1':''; }
   document.querySelectorAll('#moods .mood').forEach(m=>m.classList.toggle('on',m.dataset.mood===(doc.theme.mood||'intense')));
   $('#paperSwitch').classList.toggle('on',!!doc.page.paperTexture);
   $('#paperIntRow').style.display = doc.page.paperTexture?'flex':'none';
@@ -943,6 +958,8 @@ function selectBlock(id){ activeId=id; document.querySelectorAll('#blocks .block
 /* ---------- events ---------- */
 $('#tabs').addEventListener('click',e=>{ const t=e.target.closest('.tab'); if(!t||t.dataset.theme===doc.theme.preset)return; record(); doc.theme.preset=t.dataset.theme; render(); });
 $('#moods').addEventListener('click',e=>{ const m=e.target.closest('.mood'); if(!m)return; record(); doc.theme.mood=m.dataset.mood; render(); });
+$('#optXerox').addEventListener('click',()=>{ record(); doc.theme.xerox=!doc.theme.xerox; render(); });
+$('#optMarker').addEventListener('click',()=>{ record(); doc.theme.marker=!doc.theme.marker; render(); });
 $('#addgrid').addEventListener('click',e=>{ const btn=e.target.closest('[data-add]'); if(!btn)return; addBlock(btn.dataset.add); });
 
 function addBlock(type){

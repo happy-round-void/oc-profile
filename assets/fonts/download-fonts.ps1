@@ -1,5 +1,5 @@
 # Atelier — 번들 폰트 다운로더
-# 한글 16종 + 영문 12종의 woff2를 self-host용으로 내려받고 fonts.css를 생성한다.
+# 한글 30종 + 영문 30종의 woff2를 self-host용으로 내려받고 fonts.css를 생성한다.
 # 소스: fontsource(@jsDelivr) 단일 korean/latin subset woff2, Pretendard는 orioncactus npm.
 # 실행:  powershell -ExecutionPolicy Bypass -File .\download-fonts.ps1
 
@@ -43,7 +43,38 @@ $manifest = @(
  @{ n='Instrument Serif'; slug='instrument-serif'; w=@(400);         s=@('latin');          cat='en-serif' },
  @{ n='Pirata One';       slug='pirata-one';       w=@(400);         s=@('latin');          cat='en-black' },
  @{ n='Space Mono';       slug='space-mono';       w=@(400,700);     s=@('latin');          cat='en-mono' },
- @{ n='IBM Plex Mono';    slug='ibm-plex-mono';    w=@(400,700);     s=@('latin');          cat='en-mono' }
+ @{ n='IBM Plex Mono';    slug='ibm-plex-mono';    w=@(400,700);     s=@('latin');          cat='en-mono' },
+ @{ n='Sunflower';            slug='sunflower';            w=@(500);     s=@('latin','korean'); cat='ko-sans' },
+ @{ n='Dongle';               slug='dongle';               w=@(400,700); s=@('latin','korean'); cat='ko-sans' },
+ @{ n='Stylish';              slug='stylish';              w=@(400);     s=@('latin','korean'); cat='ko-sans' },
+ @{ n='Nanum Gothic Coding';  slug='nanum-gothic-coding';  w=@(400,700); s=@('latin','korean'); cat='ko-sans' },
+ @{ n='Gasoek One';           slug='gasoek-one';           w=@(400);     s=@('latin','korean'); cat='ko-display' },
+ @{ n='Kirang Haerang';       slug='kirang-haerang';       w=@(400);     s=@('latin','korean'); cat='ko-display' },
+ @{ n='Yeon Sung';            slug='yeon-sung';            w=@(400);     s=@('latin','korean'); cat='ko-display' },
+ @{ n='Cute Font';            slug='cute-font';            w=@(400);     s=@('latin','korean'); cat='ko-display' },
+ @{ n='Poor Story';           slug='poor-story';           w=@(400);     s=@('latin','korean'); cat='ko-hand' },
+ @{ n='Hi Melody';            slug='hi-melody';            w=@(400);     s=@('latin','korean'); cat='ko-hand' },
+ @{ n='Dokdo';                slug='dokdo';                w=@(400);     s=@('latin','korean'); cat='ko-hand' },
+ @{ n='Nanum Brush Script';   slug='nanum-brush-script';   w=@(400);     s=@('latin','korean'); cat='ko-hand' },
+ @{ n='Single Day';           slug='single-day';           w=@(400);     s=@('korean');         cat='ko-hand' },
+ @{ n='Inter';                slug='inter';                w=@(400,700); s=@('latin');          cat='en-sans' },
+ @{ n='Manrope';              slug='manrope';              w=@(400,700); s=@('latin');          cat='en-sans' },
+ @{ n='Work Sans';            slug='work-sans';            w=@(400,700); s=@('latin');          cat='en-sans' },
+ @{ n='DM Sans';              slug='dm-sans';              w=@(400,700); s=@('latin');          cat='en-sans' },
+ @{ n='Sora';                 slug='sora';                 w=@(400,700); s=@('latin');          cat='en-sans' },
+ @{ n='Oswald';               slug='oswald';               w=@(400,700); s=@('latin');          cat='en-display' },
+ @{ n='Archivo Black';        slug='archivo-black';        w=@(400);     s=@('latin');          cat='en-display' },
+ @{ n='Big Shoulders Display';slug='big-shoulders-display';w=@(400,700); s=@('latin');          cat='en-display' },
+ @{ n='Bricolage Grotesque';  slug='bricolage-grotesque';  w=@(400,700); s=@('latin');          cat='en-display' },
+ @{ n='Abril Fatface';        slug='abril-fatface';        w=@(400);     s=@('latin');          cat='en-display' },
+ @{ n='Playfair Display';     slug='playfair-display';     w=@(400,700); s=@('latin');          cat='en-serif' },
+ @{ n='DM Serif Display';     slug='dm-serif-display';     w=@(400);     s=@('latin');          cat='en-serif' },
+ @{ n='Libre Baskerville';    slug='libre-baskerville';    w=@(400,700); s=@('latin');          cat='en-serif' },
+ @{ n='Cormorant Garamond';   slug='cormorant-garamond';   w=@(400,600); s=@('latin');          cat='en-serif' },
+ @{ n='Spectral';             slug='spectral';             w=@(400,700); s=@('latin');          cat='en-serif' },
+ @{ n='EB Garamond';          slug='eb-garamond';          w=@(400,700); s=@('latin');          cat='en-serif' },
+ @{ n='JetBrains Mono';       slug='jetbrains-mono';       w=@(400,700); s=@('latin');          cat='en-mono' },
+ @{ n='DM Mono';              slug='dm-mono';              w=@(400,500); s=@('latin');          cat='en-mono' }
 )
 
 $ok=0; $fail=0; $prNames=@{400='Regular';700='Bold'}
