@@ -138,6 +138,9 @@
   .text .body{ display:block; width:100%; min-height:2.4em; resize:both; overflow:auto; padding:2px 3px; }
   .text .body:focus{ outline:1px dashed rgba(120,150,200,.5); outline-offset:2px; }
   .tagline{ display:block; }
+  .block[data-type=identity] .kicker,.block[data-type=identity] .name,.block[data-type=identity] .tagline{ resize:horizontal; overflow:auto; max-width:100%; }
+  .block[data-type=identity] .kicker{ display:inline-block; }
+  .exporting .block[data-type=identity] .kicker,.exporting .block[data-type=identity] .name,.exporting .block[data-type=identity] .tagline{ resize:none; overflow:visible; }
   .exporting .text .body{ resize:none; overflow:visible; padding:0; }
   .exporting .text .body:focus{ outline:none; }
 
@@ -167,14 +170,21 @@
   .catalog-orn .cat-run{ top:22px; left:56px; right:56px; display:flex; justify-content:space-between; align-items:baseline; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.2em; color:var(--mut); text-transform:uppercase; border-bottom:.5px solid var(--ink); padding-bottom:6px; }
   .catalog-orn .cat-colophon{ left:56px; right:56px; bottom:32px; border-top:.5px solid var(--ink); padding-top:7px; font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.1em; color:var(--mut); text-align:center; }
   .catalog-orn .cat-folio{ left:0; right:0; bottom:14px; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:color-mix(in srgb,var(--ink) 68%,transparent); }
+  .catalog-orn [contenteditable]{ pointer-events:auto; cursor:text; }
+  .catalog-orn [contenteditable]:hover{ background:rgba(120,150,200,.12); border-radius:2px; }
+  .catalog-orn [contenteditable]:focus{ outline:1px dashed rgba(120,150,200,.55); outline-offset:2px; }
   .sheet[data-theme=catalog] .blocks{ display:grid; grid-template-columns:1fr 1fr; gap:24px 32px; counter-reset:sec plate; }
   .sheet[data-theme=catalog] .block[data-type=identity],.sheet[data-theme=catalog] .block[data-type=text],.sheet[data-theme=catalog] .block[data-type=statBar],.sheet[data-theme=catalog] .block[data-type=relation],.sheet[data-theme=catalog] .block[data-type=timeline]{ grid-column:1 / -1; }
   .sheet[data-theme=catalog] .idw{ display:grid; grid-template-columns:1fr 200px; gap:30px; align-items:start; border-bottom:1.5px solid var(--ink); padding-bottom:34px; }
+  .sheet[data-theme=catalog] .idw>.idmeta{ grid-column:1; grid-row:1; }
+  .sheet[data-theme=catalog] .idw>.platewrap{ grid-column:2; grid-row:1; }
   .sheet[data-theme=catalog] .kicker{ font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.28em; color:var(--accent); text-transform:uppercase; }
   .sheet[data-theme=catalog] .name{ font-family:'Nanum Myeongjo',serif; font-weight:800; font-size:56px; line-height:1.02; letter-spacing:-.02em; margin:12px 0 12px; }
   .sheet[data-theme=catalog] .tagline{ font-family:'Nanum Myeongjo',serif; font-size:14px; line-height:1.75; color:color-mix(in srgb,var(--ink) 72%,transparent); max-width:38ch; }
   .sheet[data-theme=catalog] .portrait{ position:relative; width:200px; height:250px; border:.5px solid var(--ink); box-shadow:0 8px 20px rgba(26,23,18,.12); background:#ECE8DE; }
-  .sheet[data-theme=catalog] .block[data-type=identity] .portrait:after,.sheet[data-theme=catalog] .block[data-type=image] .portrait:after{ counter-increment:plate; content:'PL. 'counter(plate,decimal-leading-zero)'  ·  종이에 잉크'; position:absolute; left:2px; top:calc(100% + 8px); font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.06em; color:var(--mut); white-space:nowrap; }
+  .sheet[data-theme=catalog] .platecap{ counter-increment:plate; margin-top:9px; font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.06em; color:var(--mut); }
+  .sheet[data-theme=catalog] .platecap .plno:before{ content:'PL. 'counter(plate,decimal-leading-zero)'  ·  '; }
+  .sheet[data-theme=catalog] .platemed{ cursor:text; }
   .sheet[data-theme=catalog] .blabel{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.2em; color:var(--mut); text-transform:uppercase; margin-bottom:11px; padding-bottom:6px; border-bottom:.5px solid var(--rule); display:flex; align-items:baseline; gap:8px; }
   .sheet[data-theme=catalog] .blabel:before{ counter-increment:sec; content:counter(sec,upper-roman); color:var(--accent); font-weight:700; }
   .sheet[data-theme=catalog] ul.kv{ list-style:none; margin:0; padding:0; font-size:13px; }
@@ -516,7 +526,7 @@
         <div class="sheet" id="sheet" data-theme="collage" data-mood="intense">
           <div class="cropmark cm-tl"></div><div class="cropmark cm-tr"></div><div class="cropmark cm-bl"></div><div class="cropmark cm-br"></div>
           <div class="collage-orn" aria-hidden="true"><svg class="orn-reg" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M15 1v28M1 15h28" stroke="var(--ink)" stroke-width="1"/><circle cx="15" cy="15" r="3.6" fill="none" stroke="var(--accent)" stroke-width="1.6"/></svg><div class="orn-barcode"></div><div class="orn-barnum">8 809216 002167</div><div class="orn-iso"><span style="background:var(--ink)"></span><span style="background:#4a4a4a"></span><span style="background:#8a8a8a"></span><span style="background:#c7c7c7"></span><span style="background:var(--accent)"></span></div><div class="orn-spot" id="ornSpot">SPOT ▮ #2C2A28</div><div class="orn-stamp">CONFIDENTIAL<small>ARCHIVE ／ 2026</small></div></div>
-          <div class="catalog-orn" aria-hidden="true"><div class="cat-run"><span id="catRunL">인물 도록</span><span id="catRunR">CATALOGUE RAISONNÉ</span></div><div class="cat-colophon" id="catColophon">ATELIER · RECEIPT — CATALOGUE EDITION · EDITION 1 / 1</div><div class="cat-folio" id="catFolio">— 1 —</div></div>
+          <div class="catalog-orn"><div class="cat-run"><span id="catRunL" contenteditable data-cathead="runL" data-ph="머리글 (좌)"></span><span id="catRunR" contenteditable data-cathead="runR" data-ph="머리글 (우)"></span></div><div class="cat-colophon" id="catColophon" contenteditable data-cathead="colophon" data-ph="판권 · 콜로폰"></div><div class="cat-folio" id="catFolio">— 1 —</div></div>
           <div class="blocks" id="blocks"></div>
           <div class="grain" id="grain"></div>
         </div>
@@ -539,7 +549,7 @@ const $ = s => document.querySelector(s);
 const uid = () => 'b'+Math.random().toString(36).slice(2,9);
 const LS = 'receipt:doc';
 
-const KO=['Pretendard','Noto Sans KR','Gothic A1','IBM Plex Sans KR','Nanum Gothic','Gowun Dodum','Sunflower','Dongle','Stylish','Nanum Gothic Coding','Nanum Myeongjo','Gowun Batang','Song Myung','Hahmlet','Black Han Sans','Do Hyeon','Jua','Gugi','Gasoek One','Kirang Haerang','Yeon Sung','Cute Font','Gaegu','Nanum Pen Script','Gamja Flower','Poor Story','Hi Melody','Dokdo','Nanum Brush Script','Single Day'];
+const KO=['Pretendard','Noto Sans KR','Nanum Gothic','Gothic A1','IBM Plex Sans KR','Gowun Dodum','Sunflower','Dongle','Do Hyeon','Jua','Black Han Sans','Gasoek One','Stylish','Nanum Myeongjo','Noto Serif KR','Gowun Batang','Song Myung','Hahmlet','Gaegu','Nanum Pen Script','Gamja Flower','Nanum Brush Script','Poor Story','Hi Melody','Dokdo','Single Day','Cute Font','Kirang Haerang','Yeon Sung','Gugi'];
 const EN=['Archivo','Space Grotesk','Inter','Manrope','Work Sans','DM Sans','Sora','Anton','Bebas Neue','Syne','Unbounded','Oswald','Archivo Black','Big Shoulders Display','Bricolage Grotesque','Abril Fatface','Fraunces','Newsreader','Instrument Serif','Playfair Display','DM Serif Display','Libre Baskerville','Cormorant Garamond','Spectral','EB Garamond','Pirata One','Space Mono','IBM Plex Mono','JetBrains Mono','DM Mono'];
 const MOODS={ collage:[['intense','강렬'],['chic','시크']], catalog:[['museum','미술관'],['monograph','작가론']] };
 function moodDefault(p){ return MOODS[p]?MOODS[p][0][0]:''; }
@@ -562,6 +572,7 @@ const CATALOG_TEXTURES={
   laid:{label:'레이드',image:'repeating-linear-gradient(0deg,var(--tex) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--tex) 0 1px,transparent 1px 26px)',size:'auto'},
   linen:{label:'리넨',image:'repeating-linear-gradient(0deg,var(--tex) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--tex) 0 1px,transparent 1px 3px)',size:'auto'}
 };
+const CAT_TEXT_DEF={runL:'인물 도록',runR:'CATALOGUE RAISONNÉ',colophon:'ATELIER · RECEIPT — CATALOGUE EDITION · EDITION 1 / 1'};
 function buildCatalogControls(){ const pw=$('#catPapers'); if(pw) pw.innerHTML=CATALOG_PAPERS.map(p=>`<button data-paper="${esc(p[0])}" title="${esc(p[0])}" style="background:${p[1]}"></button>`).join(''); const tw=$('#catTextures'); if(tw) tw.innerHTML=Object.entries(CATALOG_TEXTURES).map(([k,t])=>`<button class="texbtn" data-tex="${k}">${t.label}</button>`).join(''); }
 const COLORS=[['버밀리온','#E0503A'],['브릭','#A63D2E'],['옥스블러드','#772A28'],['코랄','#E27A5A'],['테라코타','#C4663B'],['러스트','#B5602F'],['앰버','#D98A34'],['머스터드','#C6A02C'],['카멜','#A97C4F'],['메리골드','#DFA92E'],['올리브','#7A7A33'],['모스','#5E6B4A'],['세이지','#869179'],['포레스트','#2E5540'],['에메랄드','#1F6E5A'],['틸','#1F776F'],['페트롤','#2A5E67'],['슬레이트블루','#4C6684'],['데님','#5E7C97'],['코발트','#2E4DA8'],['네이비','#2A3960'],['인디고','#3B3A6B'],['오베르진','#563A57'],['플럼','#79406A'],['모브','#8A6A7C'],['더스티로즈','#B76E78'],['블러시','#CE8C8C'],['토프','#8A7A66'],['차콜','#2C2A28'],['잉크블루','#28323C']];
 
@@ -833,7 +844,9 @@ function portraitHTML(b){
       <button data-action="frame">${b.frame===false?'프레임':'투명'}</button>
     </div>`:'';
   const am=b.imgAlign; const mstyle = am==='center'?'margin-left:auto;margin-right:auto;':am==='right'?'margin-left:auto;':am==='left'?'margin-right:auto;':'';
-  return `<div class="portrait${b.frame===false?' noframe':''}"${mstyle?` style="${mstyle}"`:''} data-action="pickimg">${inner}${ctrls}</div>`;
+  const portraitDiv = `<div class="portrait${b.frame===false?' noframe':''}"${mstyle?` style="${mstyle}"`:''} data-action="pickimg">${inner}${ctrls}</div>`;
+  if(doc.theme.preset==='catalog'){ const med=b.medium!=null?b.medium:'종이에 잉크'; return `<div class="platewrap">${portraitDiv}<div class="platecap"><span class="plno"></span><span class="platemed" contenteditable data-field="medium" data-ph="재료">${esc(med)}</span></div></div>`; }
+  return portraitDiv;
 }
 function fxClass(b){ return (b.fx&&b.fx!=='none')? ' fx-'+b.fx : ''; }
 function radarSVG(stats){
@@ -945,7 +958,7 @@ function render(){
   document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.theme===doc.theme.preset));
   rebuildMoods();
   { const intense=doc.theme.preset==='collage'&&(doc.theme.mood||'intense')!=='chic'; $('#collageOpts').style.display=intense?'flex':'none'; $('#optXerox').classList.toggle('on',!!doc.theme.xerox); $('#optMarker').classList.toggle('on',!!doc.theme.marker); sheet.dataset.xerox=(intense&&doc.theme.xerox)?'1':''; sheet.dataset.marker=(intense&&doc.theme.marker)?'1':''; }
-  if(doc.theme.preset==='catalog'){ const rl=$('#catRunL'); if(rl) rl.textContent=(charName()||'인물')+' · 인물 도록'; const cf=$('#catFolio'); if(cf) cf.textContent='—  '+((doc.pageIndex||0)+1)+'  —'; }
+  if(doc.theme.preset==='catalog'){ const ct=doc.theme.catalogText=Object.assign({},CAT_TEXT_DEF,doc.theme.catalogText||{}); const setC=(id,v)=>{ const el=$(id); if(el&&document.activeElement!==el) el.textContent=v; }; setC('#catRunL',ct.runL); setC('#catRunR',ct.runR); setC('#catColophon',ct.colophon); const cf=$('#catFolio'); if(cf) cf.textContent='—  '+((doc.pageIndex||0)+1)+'  —'; }
   { const isCat=doc.theme.preset==='catalog';
     ['--paper','--ink','--mut','--rule','--tex'].forEach(v=>sheet.style.removeProperty(v));
     sheet.style.removeProperty('background-image'); sheet.style.removeProperty('background-size');
@@ -1008,6 +1021,7 @@ $('#optMarker').addEventListener('click',()=>{ record(); doc.theme.marker=!doc.t
 $('#catPapers').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; record(); doc.theme.catalogPaper=b.dataset.paper||''; render(); });
 $('#catPaperAuto').addEventListener('click',()=>{ record(); doc.theme.catalogPaper=''; render(); });
 $('#catTextures').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; record(); doc.theme.catalogTexture=b.dataset.tex||'none'; render(); });
+$('#sheet').addEventListener('input',e=>{ const el=e.target.closest?e.target.closest('[data-cathead]'):null; if(!el)return; doc.theme.catalogText=Object.assign({},CAT_TEXT_DEF,doc.theme.catalogText||{}); recordCoalesced('cathead:'+el.dataset.cathead); doc.theme.catalogText[el.dataset.cathead]=el.textContent; save(); });
 $('#addgrid').addEventListener('click',e=>{ const btn=e.target.closest('[data-add]'); if(!btn)return; addBlock(btn.dataset.add); });
 
 function addBlock(type){
