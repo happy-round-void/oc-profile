@@ -78,6 +78,11 @@
   .sw{ display:grid; grid-template-columns:repeat(6,1fr); gap:5px; }
   .sw button{ height:26px; border:1px solid rgba(0,0,0,.15); border-radius:5px; padding:0; position:relative; }
   .sw button.on{ outline:2px solid var(--ink); outline-offset:1px; }
+  .texrow{ display:flex; flex-wrap:wrap; gap:4px; }
+  .texbtn{ border:1px solid var(--line); background:#fff; color:#555; font-size:11px; padding:4px 9px; border-radius:6px; }
+  .texbtn.on{ background:#555; color:#fff; border-color:#555; }
+  body[data-ui=dark] .texbtn{ background:#2b2b2b; color:#ccc; border-color:#444; }
+  body[data-ui=dark] .texbtn.on{ background:#e8e8e8; color:#1a1a1a; border-color:#e8e8e8; }
 
   .field{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; font-size:12.5px; color:#444; }
   .field label{ color:#777; }
@@ -155,19 +160,19 @@
   .fx-vertical{ writing-mode:vertical-rl; }
 
   /* ============ THEME: CATALOG ============ */
-  .sheet[data-theme=catalog]{ --paper:#F8F6EF; --ink:#1A1712; --mut:#8a8577; --rule:#DDD8CC; padding:58px 56px 56px; background:var(--paper); }
+  .sheet[data-theme=catalog]{ --paper:#F8F6EF; --ink:#1A1712; --mut:#8a8577; --rule:#DDD8CC; --tex:rgba(26,23,18,.05); padding:58px 56px 56px; background:var(--paper); }
   .catalog-orn{ display:none; }
   .sheet[data-theme=catalog] .catalog-orn{ display:block; }
   .sheet[data-theme=catalog] .catalog-orn>*{ position:absolute; pointer-events:none; }
   .catalog-orn .cat-run{ top:22px; left:56px; right:56px; display:flex; justify-content:space-between; align-items:baseline; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.2em; color:var(--mut); text-transform:uppercase; border-bottom:.5px solid var(--ink); padding-bottom:6px; }
   .catalog-orn .cat-colophon{ left:56px; right:56px; bottom:32px; border-top:.5px solid var(--ink); padding-top:7px; font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.1em; color:var(--mut); text-align:center; }
-  .catalog-orn .cat-folio{ left:0; right:0; bottom:14px; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:#4A463C; }
+  .catalog-orn .cat-folio{ left:0; right:0; bottom:14px; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:color-mix(in srgb,var(--ink) 68%,transparent); }
   .sheet[data-theme=catalog] .blocks{ display:grid; grid-template-columns:1fr 1fr; gap:24px 32px; counter-reset:sec plate; }
   .sheet[data-theme=catalog] .block[data-type=identity],.sheet[data-theme=catalog] .block[data-type=text],.sheet[data-theme=catalog] .block[data-type=statBar],.sheet[data-theme=catalog] .block[data-type=relation],.sheet[data-theme=catalog] .block[data-type=timeline]{ grid-column:1 / -1; }
   .sheet[data-theme=catalog] .idw{ display:grid; grid-template-columns:1fr 200px; gap:30px; align-items:start; border-bottom:1.5px solid var(--ink); padding-bottom:34px; }
   .sheet[data-theme=catalog] .kicker{ font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.28em; color:var(--accent); text-transform:uppercase; }
   .sheet[data-theme=catalog] .name{ font-family:'Nanum Myeongjo',serif; font-weight:800; font-size:56px; line-height:1.02; letter-spacing:-.02em; margin:12px 0 12px; }
-  .sheet[data-theme=catalog] .tagline{ font-family:'Nanum Myeongjo',serif; font-size:14px; line-height:1.75; color:#4A463C; max-width:38ch; }
+  .sheet[data-theme=catalog] .tagline{ font-family:'Nanum Myeongjo',serif; font-size:14px; line-height:1.75; color:color-mix(in srgb,var(--ink) 72%,transparent); max-width:38ch; }
   .sheet[data-theme=catalog] .portrait{ position:relative; width:200px; height:250px; border:.5px solid var(--ink); box-shadow:0 8px 20px rgba(26,23,18,.12); background:#ECE8DE; }
   .sheet[data-theme=catalog] .block[data-type=identity] .portrait:after,.sheet[data-theme=catalog] .block[data-type=image] .portrait:after{ counter-increment:plate; content:'PL. 'counter(plate,decimal-leading-zero)'  ·  종이에 잉크'; position:absolute; left:2px; top:calc(100% + 8px); font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.06em; color:var(--mut); white-space:nowrap; }
   .sheet[data-theme=catalog] .blabel{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.2em; color:var(--mut); text-transform:uppercase; margin-bottom:11px; padding-bottom:6px; border-bottom:.5px solid var(--rule); display:flex; align-items:baseline; gap:8px; }
@@ -180,7 +185,7 @@
   .sheet[data-theme=catalog] .tags .tagchip:before{ content:'— '; color:var(--accent); }
   .sheet[data-theme=catalog] .text .body{ font-family:'Nanum Myeongjo',serif; font-size:13.5px; line-height:1.95; text-align:justify; }
   .sheet[data-theme=catalog] .text .body:first-letter{ float:left; font-weight:800; font-size:3.2em; line-height:.8; padding:5px 9px 0 0; }
-  .sheet[data-theme=catalog] .quote{ font-family:'Gowun Batang',serif; font-style:italic; font-size:15px; line-height:1.7; color:#2a271f; border-left:2px solid var(--accent); padding-left:15px; }
+  .sheet[data-theme=catalog] .quote{ font-family:'Gowun Batang',serif; font-style:italic; font-size:15px; line-height:1.7; color:var(--ink); border-left:2px solid var(--accent); padding-left:15px; }
   .sheet[data-theme=catalog] .quote .src{ display:block; font-style:normal; font-family:'Space Mono',monospace; font-size:10px; color:var(--mut); margin-top:7px; }
   .sheet[data-theme=catalog][data-mood=museum]{ padding:64px 64px 60px; }
   .sheet[data-theme=catalog][data-mood=museum] .blocks{ gap:32px 42px; }
@@ -194,28 +199,6 @@
   .sheet[data-theme=catalog][data-mood=monograph] .portrait{ width:172px; height:214px; }
   .sheet[data-theme=catalog][data-mood=monograph] .text .body{ font-size:12px; line-height:1.72; }
   .sheet[data-theme=catalog][data-mood=monograph] ul.kv li{ padding:4px 0; }
-
-  /* ============ THEME: MANGA ============ */
-  .sheet[data-theme=manga]{ --paper:#D4D4D4; --ink:#111; --mut:#666; padding:22px; background-color:#D4D4D4; background-image:radial-gradient(rgba(20,20,20,.28) 1px,transparent 1.4px); background-size:5px 5px; }
-  .sheet[data-theme=manga] .blocks{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .sheet[data-theme=manga] .block{ background:#fff; border:3px solid #111; padding:12px 13px; }
-  .sheet[data-theme=manga] .block[data-type=identity]{ grid-column:1 / -1; display:block; }
-  .sheet[data-theme=manga] .block[data-type=text]{ grid-column:1 / -1; }
-  .sheet[data-theme=manga] .idw{ display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:center; }
-  .sheet[data-theme=manga] .portrait{ width:150px; height:180px; border:3px solid #111; }
-  .sheet[data-theme=manga] .kicker{ display:inline-block; background:#111; color:#fff; font-family:'Do Hyeon',sans-serif; font-size:11px; letter-spacing:.16em; padding:3px 9px; }
-  .sheet[data-theme=manga] .name{ font-family:'Black Han Sans',sans-serif; font-size:56px; line-height:.92; margin:6px 0; }
-  .sheet[data-theme=manga] .tagline{ font-family:'Gothic A1',sans-serif; font-weight:700; font-size:13px; color:#333; }
-  .sheet[data-theme=manga] .blabel{ font-family:'Do Hyeon',sans-serif; font-size:12px; letter-spacing:.12em; background:#111; color:#fff; padding:3px 9px; margin:-12px -13px 10px; }
-  .sheet[data-theme=manga] ul.kv{ list-style:none; margin:0; padding:0; font-size:13px; }
-  .sheet[data-theme=manga] ul.kv li{ display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed #bbb; }
-  .sheet[data-theme=manga] ul.kv .k{ color:#666; font-weight:500; } .sheet[data-theme=manga] ul.kv .v{ font-weight:700; }
-  .sheet[data-theme=manga] .tags .tagchip{ display:inline-block; font-weight:700; font-size:12px; border:2px solid #111; padding:1px 8px; margin:0 5px 5px 0; }
-  .sheet[data-theme=manga] .tags .tagchip:nth-child(1){ background:var(--accent); color:#fff; border-color:#111; }
-  .sheet[data-theme=manga] .text .body{ font-family:'Gothic A1',sans-serif; font-size:13px; line-height:1.7; }
-  .sheet[data-theme=manga] .quote{ position:relative; background:#fff; border:2.5px solid #111; border-radius:16px; padding:12px 15px; font-family:'Do Hyeon',sans-serif; font-size:15px; }
-  .sheet[data-theme=manga] .quote:after{ content:''; position:absolute; left:24px; bottom:-12px; width:16px; height:16px; background:#fff; border-right:2.5px solid #111; border-bottom:2.5px solid #111; transform:rotate(45deg); }
-  .sheet[data-theme=manga] .quote .src{ display:block; font-size:11px; color:#666; margin-top:5px; }
 
   /* ============ THEME: COLLAGE ============ */
   .sheet[data-theme=collage]{ --paper:#E9E9E9; --ink:#141414; --mut:#6a6a6a; --card:#F2F1EC; --card2:#E7E2D7; --card3:#F8F7F3; --cardsh:6px 6px 0 rgba(20,20,20,.20); --tape:rgba(30,30,28,.40); padding:40px 36px;
@@ -399,7 +382,6 @@
     <span class="brand">Receipt</span>
     <div class="tabs" id="tabs">
       <button class="tab" data-theme="catalog">도록</button>
-      <button class="tab" data-theme="manga">만화</button>
       <button class="tab" data-theme="collage">콜라주</button>
     </div>
     <div class="moods" id="moods" style="display:none">
@@ -485,6 +467,14 @@
         <div class="sw" id="swatches"></div>
       </div>
 
+      <div class="sec" id="catalogPaperSec" style="display:none">
+        <h3>도록 · 종이</h3>
+        <div class="field"><label>배경 톤</label><button class="texbtn" id="catPaperAuto">자동</button></div>
+        <div class="sw" id="catPapers"></div>
+        <div class="field" style="margin-top:9px"><label>질감</label></div>
+        <div class="texrow" id="catTextures"></div>
+      </div>
+
       <div class="sec">
         <h3>지면 옵션</h3>
         <div class="field"><label>지면 너비</label><input type="range" id="pageW" min="480" max="1100" value="720"><span class="mono" id="pageWV" style="font-size:11px">720</span></div>
@@ -555,6 +545,24 @@ const MOODS={ collage:[['intense','강렬'],['chic','시크']], catalog:[['museu
 function moodDefault(p){ return MOODS[p]?MOODS[p][0][0]:''; }
 function moodValid(p,v){ return !!(MOODS[p]&&MOODS[p].some(x=>x[0]===v)); }
 function rebuildMoods(){ const p=doc.theme.preset, list=MOODS[p], el=$('#moods'); if(!el) return; if(!list){ el.style.display='none'; el.innerHTML=''; return; } el.style.display='flex'; el.innerHTML=list.map(([v,l])=>`<button class="mood${v===doc.theme.mood?' on':''}" data-mood="${v}">${l}</button>`).join(''); }
+// [name, paper, ink, mut, rule, tex] — 도록 배경 톤 프리셋
+const CATALOG_PAPERS=[
+  ['웜 아이보리','#F8F6EF','#1A1712','#8a8577','#DDD8CC','rgba(26,23,18,.05)'],
+  ['쿨 화이트','#F3F5F7','#14171A','#7d858c','#D6DBDF','rgba(20,23,26,.05)'],
+  ['크림','#F6EEDF','#211C12','#918872','#E1D8C3','rgba(33,28,18,.055)'],
+  ['뉴스프린트','#E7E4DD','#1A1712','#7f7a70','#CDC8BB','rgba(26,23,18,.06)'],
+  ['블러시','#F4ECEA','#241A18','#97867f','#E2D2CE','rgba(36,26,24,.05)'],
+  ['세이지','#EBF0E9','#171C15','#7f887a','#D3DCCF','rgba(23,28,21,.05)'],
+  ['먹지 (다크)','#1B1916','#ECE8DE','#948d80','#3a352e','rgba(236,232,222,.06)']
+];
+const CATALOG_TEXTURES={
+  none:{label:'없음',image:'none',size:'auto'},
+  grain:{label:'그레인',image:'radial-gradient(var(--tex) 1px,transparent 1.5px)',size:'4px 4px'},
+  dots:{label:'도트',image:'radial-gradient(var(--tex) 1.2px,transparent 1.8px)',size:'7px 7px'},
+  laid:{label:'레이드',image:'repeating-linear-gradient(0deg,var(--tex) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--tex) 0 1px,transparent 1px 26px)',size:'auto'},
+  linen:{label:'리넨',image:'repeating-linear-gradient(0deg,var(--tex) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--tex) 0 1px,transparent 1px 3px)',size:'auto'}
+};
+function buildCatalogControls(){ const pw=$('#catPapers'); if(pw) pw.innerHTML=CATALOG_PAPERS.map(p=>`<button data-paper="${esc(p[0])}" title="${esc(p[0])}" style="background:${p[1]}"></button>`).join(''); const tw=$('#catTextures'); if(tw) tw.innerHTML=Object.entries(CATALOG_TEXTURES).map(([k,t])=>`<button class="texbtn" data-tex="${k}">${t.label}</button>`).join(''); }
 const COLORS=[['버밀리온','#E0503A'],['브릭','#A63D2E'],['옥스블러드','#772A28'],['코랄','#E27A5A'],['테라코타','#C4663B'],['러스트','#B5602F'],['앰버','#D98A34'],['머스터드','#C6A02C'],['카멜','#A97C4F'],['메리골드','#DFA92E'],['올리브','#7A7A33'],['모스','#5E6B4A'],['세이지','#869179'],['포레스트','#2E5540'],['에메랄드','#1F6E5A'],['틸','#1F776F'],['페트롤','#2A5E67'],['슬레이트블루','#4C6684'],['데님','#5E7C97'],['코발트','#2E4DA8'],['네이비','#2A3960'],['인디고','#3B3A6B'],['오베르진','#563A57'],['플럼','#79406A'],['모브','#8A6A7C'],['더스티로즈','#B76E78'],['블러시','#CE8C8C'],['토프','#8A7A66'],['차콜','#2C2A28'],['잉크블루','#28323C']];
 
 const KV_PRESETS=['나이','생일','키','체중','성별','종족','국적','직업','소속','출신','거주','혈액형','1인칭','2인칭','강점','약점','좋아하는 것','싫어하는 것','취미'];
@@ -604,7 +612,7 @@ function bindDoc(d){
 function emptyDoc(){
   const now=new Date().toISOString();
   return bindDoc({ id:uid(), meta:{createdAt:now,updatedAt:now},
-    theme:{preset:'collage',mood:'intense',accent:'#2C2A28',xerox:false,marker:false},
+    theme:{preset:'collage',mood:'intense',accent:'#2C2A28',xerox:false,marker:false,catalogPaper:'',catalogTexture:'none'},
     page:{paperTexture:false,paperIntensity:0.6,width:720,export:{format:'png',scale:2,transparent:false,aspect:'auto'}},
     pageIndex:0,
     pages:[{ id:uid(), blocks:[
@@ -620,8 +628,8 @@ function normalize(d){
   if(!d.id) d.id=uid();
   d.meta=(d.meta&&typeof d.meta==='object')?d.meta:{};
   if(!d.meta.createdAt) d.meta.createdAt=new Date().toISOString();
-  d.theme=Object.assign({preset:'collage',mood:'intense',accent:'#2C2A28',xerox:false,marker:false}, d.theme&&typeof d.theme==='object'?d.theme:{});
-  if(!['catalog','manga','collage'].includes(d.theme.preset)) d.theme.preset='collage';
+  d.theme=Object.assign({preset:'collage',mood:'intense',accent:'#2C2A28',xerox:false,marker:false,catalogPaper:'',catalogTexture:'none'}, d.theme&&typeof d.theme==='object'?d.theme:{});
+  if(!['catalog','collage'].includes(d.theme.preset)) d.theme.preset='collage';
   if(MOODS[d.theme.preset] && !moodValid(d.theme.preset,d.theme.mood)) d.theme.mood=moodDefault(d.theme.preset);
   d.page=Object.assign({paperTexture:false,paperIntensity:0.6,width:720}, d.page&&typeof d.page==='object'?d.page:{});
   d.page.width=Math.max(400,Math.min(1200,+d.page.width||720));
@@ -702,10 +710,7 @@ const TEMPLATES={
   rel:{ name:'관계 중심', make:()=>[ idBlock(),
     mkBlock('keyValue',{label:'기본 정보',items:['나이','소속'].map(k=>({k,v:''}))}),
     mkBlock('relation',{label:'관계',view:'graph',items:[{name:'',role:'',note:''},{name:'',role:'',note:''},{name:'',role:'',note:''}]}),
-    mkBlock('text',{label:'성격',body:''}) ]},
-  manga:{ name:'만화 소개면', theme:{preset:'manga'}, make:()=>[ idBlock('CHARACTER'),
-    mkBlock('keyValue',{label:'PROFILE',items:['신장','체중','생일','혈액형','소속'].map(k=>({k,v:''}))}),
-    mkBlock('tags',{label:'좋아하는 것',items:['']}), mkBlock('quote',{text:'',source:''}) ]}
+    mkBlock('text',{label:'성격',body:''}) ]}
 };
 async function newCharFromTemplate(key){ await saveNow(); const t=TEMPLATES[key]||TEMPLATES.blank; const nd=emptyDoc(); nd.blocks=t.make(); if(t.theme) Object.assign(nd.theme,t.theme);
   doc=normalize(nd); activeId=null; undoStack=[];redoStack=[];syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); await saveNow(); }
@@ -941,6 +946,20 @@ function render(){
   rebuildMoods();
   { const intense=doc.theme.preset==='collage'&&(doc.theme.mood||'intense')!=='chic'; $('#collageOpts').style.display=intense?'flex':'none'; $('#optXerox').classList.toggle('on',!!doc.theme.xerox); $('#optMarker').classList.toggle('on',!!doc.theme.marker); sheet.dataset.xerox=(intense&&doc.theme.xerox)?'1':''; sheet.dataset.marker=(intense&&doc.theme.marker)?'1':''; }
   if(doc.theme.preset==='catalog'){ const rl=$('#catRunL'); if(rl) rl.textContent=(charName()||'인물')+' · 인물 도록'; const cf=$('#catFolio'); if(cf) cf.textContent='—  '+((doc.pageIndex||0)+1)+'  —'; }
+  { const isCat=doc.theme.preset==='catalog';
+    ['--paper','--ink','--mut','--rule','--tex'].forEach(v=>sheet.style.removeProperty(v));
+    sheet.style.removeProperty('background-image'); sheet.style.removeProperty('background-size');
+    const sec=$('#catalogPaperSec'); if(sec) sec.style.display=isCat?'block':'none';
+    if(isCat){
+      const pk=doc.theme.catalogPaper||''; const pp=CATALOG_PAPERS.find(p=>p[0]===pk);
+      if(pp){ sheet.style.setProperty('--paper',pp[1]); sheet.style.setProperty('--ink',pp[2]); sheet.style.setProperty('--mut',pp[3]); sheet.style.setProperty('--rule',pp[4]); sheet.style.setProperty('--tex',pp[5]); }
+      const tk=doc.theme.catalogTexture||'none'; const tt=CATALOG_TEXTURES[tk];
+      if(tt && tk!=='none'){ sheet.style.setProperty('background-image',tt.image); sheet.style.setProperty('background-size',tt.size); }
+      const pa=$('#catPaperAuto'); if(pa) pa.classList.toggle('on',!pk);
+      document.querySelectorAll('#catPapers button').forEach(b=>b.classList.toggle('on',(b.dataset.paper||'')===pk));
+      document.querySelectorAll('#catTextures button').forEach(b=>b.classList.toggle('on',(b.dataset.tex||'none')===tk));
+    }
+  }
   $('#paperSwitch').classList.toggle('on',!!doc.page.paperTexture);
   $('#paperIntRow').style.display = doc.page.paperTexture?'flex':'none';
   $('#paperInt').value=Math.round((doc.page.paperIntensity!=null?doc.page.paperIntensity:0.6)*100);
@@ -986,6 +1005,9 @@ $('#tabs').addEventListener('click',e=>{ const t=e.target.closest('.tab'); if(!t
 $('#moods').addEventListener('click',e=>{ const m=e.target.closest('.mood'); if(!m)return; record(); doc.theme.mood=m.dataset.mood; doc.theme.moods=doc.theme.moods||{}; doc.theme.moods[doc.theme.preset]=m.dataset.mood; render(); });
 $('#optXerox').addEventListener('click',()=>{ record(); doc.theme.xerox=!doc.theme.xerox; render(); });
 $('#optMarker').addEventListener('click',()=>{ record(); doc.theme.marker=!doc.theme.marker; render(); });
+$('#catPapers').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; record(); doc.theme.catalogPaper=b.dataset.paper||''; render(); });
+$('#catPaperAuto').addEventListener('click',()=>{ record(); doc.theme.catalogPaper=''; render(); });
+$('#catTextures').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; record(); doc.theme.catalogTexture=b.dataset.tex||'none'; render(); });
 $('#addgrid').addEventListener('click',e=>{ const btn=e.target.closest('[data-add]'); if(!btn)return; addBlock(btn.dataset.add); });
 
 function addBlock(type){
@@ -1316,7 +1338,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ if(editing) document.activeElement.blur(); if(activeId){ activeId=null; render(); } return; }
   if((e.key==='Delete'||e.key==='Backspace') && !editing && activeId){ e.preventDefault(); record(); doc.blocks=doc.blocks.filter(x=>x.id!==activeId); activeId=null; render(); }
 });
-buildSwatches();
+buildSwatches(); buildCatalogControls();
 $('#newChar').onclick=openTemplates; $('#dupChar').onclick=dupChar; $('#fullBackup').onclick=fullBackup; $('#snapBtn').onclick=openSnapshots;
 $('#charList').addEventListener('click',async e=>{ const del=e.target.closest('[data-del]'); if(del){ e.stopPropagation(); await deleteChar(del.dataset.del); return; } const row=e.target.closest('.charrow'); if(row) switchChar(row.dataset.id); });
 applyDark();
