@@ -257,10 +257,12 @@
   .sheet[data-theme=collage] .collage-orn>*{ position:absolute; pointer-events:none; z-index:6; }
   .collage-orn .orn-reg{ top:12px; right:46px; }
   .collage-orn .orn-barcode{ bottom:22px; left:30px; width:132px; height:30px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px,var(--ink) 13px 17px,transparent 17px 19px,var(--ink) 19px 20px,transparent 20px 24px); }
-  .collage-orn .orn-barnum{ bottom:10px; left:30px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.16em; color:var(--mut); }
+  .collage-orn .orn-footer{ bottom:12px; left:30px; right:30px; text-align:center; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.16em; color:var(--mut); text-transform:uppercase; }
+  .sheet[data-theme=collage] .collage-orn [contenteditable]{ pointer-events:auto; cursor:text; }
+  .sheet[data-theme=collage] .collage-orn [contenteditable]:hover{ background:rgba(120,150,200,.12); border-radius:2px; }
+  .sheet[data-theme=collage] .collage-orn [contenteditable]:focus{ outline:1px dashed rgba(120,150,200,.55); outline-offset:2px; }
   .collage-orn .orn-iso{ bottom:22px; left:176px; display:flex; height:13px; width:116px; box-shadow:0 0 0 1px rgba(20,20,20,.25); }
   .collage-orn .orn-iso span{ flex:1; }
-  .collage-orn .orn-spot{ bottom:10px; left:176px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.12em; color:var(--mut); }
   .collage-orn .orn-stamp{ bottom:36px; right:28px; transform:rotate(-8deg); border:2.5px solid var(--accent); color:var(--accent); font-family:'Archivo',sans-serif; font-weight:900; font-size:12px; letter-spacing:.05em; text-align:center; padding:6px 9px; opacity:.82; box-shadow:0 0 0 1px var(--accent) inset; line-height:1; }
   .collage-orn .orn-stamp small{ display:block; font-size:7.5px; letter-spacing:.2em; margin-top:2px; }
   .sheet[data-theme=collage][data-mood=chic] .collage-orn .orn-stamp,.sheet[data-theme=collage][data-mood=chic] .collage-orn .orn-barcode{ opacity:.45; }
@@ -525,7 +527,7 @@
         <div class="pagebar" id="pagebar"></div>
         <div class="sheet" id="sheet" data-theme="collage" data-mood="intense">
           <div class="cropmark cm-tl"></div><div class="cropmark cm-tr"></div><div class="cropmark cm-bl"></div><div class="cropmark cm-br"></div>
-          <div class="collage-orn" aria-hidden="true"><svg class="orn-reg" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M15 1v28M1 15h28" stroke="var(--ink)" stroke-width="1"/><circle cx="15" cy="15" r="3.6" fill="none" stroke="var(--accent)" stroke-width="1.6"/></svg><div class="orn-barcode"></div><div class="orn-barnum">8 809216 002167</div><div class="orn-iso"><span style="background:var(--ink)"></span><span style="background:#4a4a4a"></span><span style="background:#8a8a8a"></span><span style="background:#c7c7c7"></span><span style="background:var(--accent)"></span></div><div class="orn-spot" id="ornSpot">SPOT ▮ #2C2A28</div><div class="orn-stamp">CONFIDENTIAL<small>ARCHIVE ／ 2026</small></div></div>
+          <div class="collage-orn"><svg class="orn-reg" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M15 1v28M1 15h28" stroke="var(--ink)" stroke-width="1"/><circle cx="15" cy="15" r="3.6" fill="none" stroke="var(--accent)" stroke-width="1.6"/></svg><div class="orn-barcode"></div><div class="orn-iso"><span style="background:var(--ink)"></span><span style="background:#4a4a4a"></span><span style="background:#8a8a8a"></span><span style="background:#c7c7c7"></span><span style="background:var(--accent)"></span></div><div class="orn-footer" id="colFooter" contenteditable data-colhead="footer" data-ph="꼬리말"></div><div class="orn-stamp">CONFIDENTIAL<small>ARCHIVE ／ 2026</small></div></div>
           <div class="catalog-orn"><div class="cat-run"><span id="catRunL" contenteditable data-cathead="runL" data-ph="머리글 (좌)"></span><span id="catRunR" contenteditable data-cathead="runR" data-ph="머리글 (우)"></span></div><div class="cat-colophon" id="catColophon" contenteditable data-cathead="colophon" data-ph="판권 · 콜로폰"></div><div class="cat-folio" id="catFolio">— 1 —</div></div>
           <div class="blocks" id="blocks"></div>
           <div class="grain" id="grain"></div>
@@ -551,7 +553,7 @@ const LS = 'receipt:doc';
 
 const KO=['Pretendard','Noto Sans KR','Nanum Gothic','Gothic A1','IBM Plex Sans KR','Gowun Dodum','Sunflower','Dongle','Do Hyeon','Jua','Black Han Sans','Gasoek One','Stylish','Nanum Myeongjo','Noto Serif KR','Gowun Batang','Song Myung','Hahmlet','Gaegu','Nanum Pen Script','Gamja Flower','Nanum Brush Script','Poor Story','Hi Melody','Dokdo','Single Day','Cute Font','Kirang Haerang','Yeon Sung','Gugi'];
 const EN=['Archivo','Space Grotesk','Inter','Manrope','Work Sans','DM Sans','Sora','Anton','Bebas Neue','Syne','Unbounded','Oswald','Archivo Black','Big Shoulders Display','Bricolage Grotesque','Abril Fatface','Fraunces','Newsreader','Instrument Serif','Playfair Display','DM Serif Display','Libre Baskerville','Cormorant Garamond','Spectral','EB Garamond','Pirata One','Space Mono','IBM Plex Mono','JetBrains Mono','DM Mono'];
-const MOODS={ collage:[['intense','강렬'],['chic','시크']], catalog:[['museum','미술관'],['monograph','작가론']] };
+const MOODS={ collage:[['intense','A'],['chic','B']], catalog:[['museum','A'],['monograph','B']] };
 function moodDefault(p){ return MOODS[p]?MOODS[p][0][0]:''; }
 function moodValid(p,v){ return !!(MOODS[p]&&MOODS[p].some(x=>x[0]===v)); }
 function rebuildMoods(){ const p=doc.theme.preset, list=MOODS[p], el=$('#moods'); if(!el) return; if(!list){ el.style.display='none'; el.innerHTML=''; return; } el.style.display='flex'; el.innerHTML=list.map(([v,l])=>`<button class="mood${v===doc.theme.mood?' on':''}" data-mood="${v}">${l}</button>`).join(''); }
@@ -573,6 +575,7 @@ const CATALOG_TEXTURES={
   linen:{label:'리넨',image:'repeating-linear-gradient(0deg,var(--tex) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--tex) 0 1px,transparent 1px 3px)',size:'auto'}
 };
 const CAT_TEXT_DEF={runL:'인물 도록',runR:'CATALOGUE RAISONNÉ',colophon:'ATELIER · RECEIPT — CATALOGUE EDITION · EDITION 1 / 1'};
+const COL_TEXT_DEF={footer:'ATELIER · RECEIPT — CUT-UP EDITION'};
 function buildCatalogControls(){ const pw=$('#catPapers'); if(pw) pw.innerHTML=CATALOG_PAPERS.map(p=>`<button data-paper="${esc(p[0])}" title="${esc(p[0])}" style="background:${p[1]}"></button>`).join(''); const tw=$('#catTextures'); if(tw) tw.innerHTML=Object.entries(CATALOG_TEXTURES).map(([k,t])=>`<button class="texbtn" data-tex="${k}">${t.label}</button>`).join(''); }
 const COLORS=[['버밀리온','#E0503A'],['브릭','#A63D2E'],['옥스블러드','#772A28'],['코랄','#E27A5A'],['테라코타','#C4663B'],['러스트','#B5602F'],['앰버','#D98A34'],['머스터드','#C6A02C'],['카멜','#A97C4F'],['메리골드','#DFA92E'],['올리브','#7A7A33'],['모스','#5E6B4A'],['세이지','#869179'],['포레스트','#2E5540'],['에메랄드','#1F6E5A'],['틸','#1F776F'],['페트롤','#2A5E67'],['슬레이트블루','#4C6684'],['데님','#5E7C97'],['코발트','#2E4DA8'],['네이비','#2A3960'],['인디고','#3B3A6B'],['오베르진','#563A57'],['플럼','#79406A'],['모브','#8A6A7C'],['더스티로즈','#B76E78'],['블러시','#CE8C8C'],['토프','#8A7A66'],['차콜','#2C2A28'],['잉크블루','#28323C']];
 
@@ -950,7 +953,7 @@ function render(){
   const sheet=$('#sheet'); sheet.dataset.theme=doc.theme.preset||'collage';
   sheet.dataset.mood=doc.theme.mood||'intense';
   sheet.style.setProperty('--accent',doc.theme.accent||'#2C2A28');
-  { const os=$('#ornSpot'); if(os) os.textContent='SPOT ▮ '+(doc.theme.accent||'#2C2A28'); }
+  if(doc.theme.preset==='collage'){ const ct=doc.theme.collageText=Object.assign({},COL_TEXT_DEF,doc.theme.collageText||{}); const cf=$('#colFooter'); if(cf&&document.activeElement!==cf) cf.textContent=ct.footer; }
   sheet.style.width=(doc.page.width||720)+'px';
   const box=$('#blocks'); box.innerHTML='';
   doc.blocks.forEach(b=>box.appendChild(renderBlock(b)));
@@ -1021,7 +1024,7 @@ $('#optMarker').addEventListener('click',()=>{ record(); doc.theme.marker=!doc.t
 $('#catPapers').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; record(); doc.theme.catalogPaper=b.dataset.paper||''; render(); });
 $('#catPaperAuto').addEventListener('click',()=>{ record(); doc.theme.catalogPaper=''; render(); });
 $('#catTextures').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; record(); doc.theme.catalogTexture=b.dataset.tex||'none'; render(); });
-$('#sheet').addEventListener('input',e=>{ const el=e.target.closest?e.target.closest('[data-cathead]'):null; if(!el)return; doc.theme.catalogText=Object.assign({},CAT_TEXT_DEF,doc.theme.catalogText||{}); recordCoalesced('cathead:'+el.dataset.cathead); doc.theme.catalogText[el.dataset.cathead]=el.textContent; save(); });
+$('#sheet').addEventListener('input',e=>{ const el=e.target.closest?e.target.closest('[data-cathead],[data-colhead]'):null; if(!el)return; if(el.dataset.cathead){ doc.theme.catalogText=Object.assign({},CAT_TEXT_DEF,doc.theme.catalogText||{}); recordCoalesced('cathead:'+el.dataset.cathead); doc.theme.catalogText[el.dataset.cathead]=el.textContent; } else { doc.theme.collageText=Object.assign({},COL_TEXT_DEF,doc.theme.collageText||{}); recordCoalesced('colhead:'+el.dataset.colhead); doc.theme.collageText[el.dataset.colhead]=el.textContent; } save(); });
 $('#addgrid').addEventListener('click',e=>{ const btn=e.target.closest('[data-add]'); if(!btn)return; addBlock(btn.dataset.add); });
 
 function addBlock(type){
