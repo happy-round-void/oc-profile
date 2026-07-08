@@ -170,9 +170,9 @@
   .catalog-orn .cat-run{ top:22px; left:56px; right:56px; display:flex; justify-content:space-between; align-items:baseline; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.2em; color:var(--mut); text-transform:uppercase; border-bottom:.5px solid var(--ink); padding-bottom:6px; }
   .catalog-orn .cat-colophon{ left:56px; right:56px; bottom:32px; border-top:.5px solid var(--ink); padding-top:7px; font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.1em; color:var(--mut); text-align:center; }
   .catalog-orn .cat-folio{ left:0; right:0; bottom:14px; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:color-mix(in srgb,var(--ink) 68%,transparent); }
-  .catalog-orn [contenteditable]{ pointer-events:auto; cursor:text; }
-  .catalog-orn [contenteditable]:hover{ background:rgba(120,150,200,.12); border-radius:2px; }
-  .catalog-orn [contenteditable]:focus{ outline:1px dashed rgba(120,150,200,.55); outline-offset:2px; }
+  .sheet[data-theme=catalog] .catalog-orn [contenteditable]{ pointer-events:auto; cursor:text; }
+  .sheet[data-theme=catalog] .catalog-orn [contenteditable]:hover{ background:rgba(120,150,200,.12); border-radius:2px; }
+  .sheet[data-theme=catalog] .catalog-orn [contenteditable]:focus{ outline:1px dashed rgba(120,150,200,.55); outline-offset:2px; }
   .sheet[data-theme=catalog] .blocks{ display:grid; grid-template-columns:1fr 1fr; gap:24px 32px; counter-reset:sec plate; }
   .sheet[data-theme=catalog] .block[data-type=identity],.sheet[data-theme=catalog] .block[data-type=text],.sheet[data-theme=catalog] .block[data-type=statBar],.sheet[data-theme=catalog] .block[data-type=relation],.sheet[data-theme=catalog] .block[data-type=timeline]{ grid-column:1 / -1; }
   .sheet[data-theme=catalog] .idw{ display:grid; grid-template-columns:1fr 200px; gap:30px; align-items:start; border-bottom:1.5px solid var(--ink); padding-bottom:34px; }
