@@ -627,8 +627,8 @@ const CATALOG_TEXTURES={
   linen:{label:'리넨',image:'repeating-linear-gradient(0deg,var(--tex) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--tex) 0 1px,transparent 1px 3px)',size:'auto'}
 };
 function a11yLabels(){ document.querySelectorAll('button[title]:not([aria-label]),[data-action][title]:not([aria-label])').forEach(el=>{ const t=el.getAttribute('title'); if(t) el.setAttribute('aria-label',t); }); document.querySelectorAll('.rm:not([aria-label])').forEach(el=>el.setAttribute('aria-label','삭제')); }
-const CAT_TEXT_DEF={runL:'인물 도록',runR:'CATALOGUE RAISONNÉ',colophon:'ATELIER · RECEIPT — CATALOGUE EDITION · EDITION 1 / 1'};
-const COL_TEXT_DEF={footer:'ATELIER · RECEIPT — CUT-UP EDITION'};
+const CAT_TEXT_DEF={runL:'캐릭터 영수증',runR:'OC CATALOGUE',colophon:'OC RECEIPT — CATALOGUE EDITION · EDITION 1 / 1'};
+const COL_TEXT_DEF={footer:'OC RECEIPT — CUT-UP EDITION'};
 function buildCatalogControls(){ const pw=$('#catPapers'); if(pw) pw.innerHTML=CATALOG_PAPERS.map(p=>`<button data-paper="${esc(p[0])}" title="${esc(p[0])}" style="background:${p[1]}"></button>`).join(''); const tw=$('#catTextures'); if(tw) tw.innerHTML=Object.entries(CATALOG_TEXTURES).map(([k,t])=>`<button class="texbtn" data-tex="${k}">${t.label}</button>`).join(''); }
 const COLORS=[['버밀리온','#E0503A'],['브릭','#A63D2E'],['옥스블러드','#772A28'],['코랄','#E27A5A'],['테라코타','#C4663B'],['러스트','#B5602F'],['앰버','#D98A34'],['머스터드','#C6A02C'],['카멜','#A97C4F'],['메리골드','#DFA92E'],['올리브','#7A7A33'],['모스','#5E6B4A'],['세이지','#869179'],['포레스트','#2E5540'],['에메랄드','#1F6E5A'],['틸','#1F776F'],['페트롤','#2A5E67'],['슬레이트블루','#4C6684'],['데님','#5E7C97'],['코발트','#2E4DA8'],['네이비','#2A3960'],['인디고','#3B3A6B'],['오베르진','#563A57'],['플럼','#79406A'],['모브','#8A6A7C'],['더스티로즈','#B76E78'],['블러시','#CE8C8C'],['토프','#8A7A66'],['차콜','#2C2A28'],['잉크블루','#28323C']];
 
@@ -698,6 +698,8 @@ function normalize(d){
   d.theme=Object.assign({preset:'collage',mood:'intense',accent:'#2C2A28',xerox:false,marker:false,catalogPaper:'',catalogTexture:'none'}, d.theme&&typeof d.theme==='object'?d.theme:{});
   if(!['catalog','collage'].includes(d.theme.preset)) d.theme.preset='collage';
   if(MOODS[d.theme.preset] && !moodValid(d.theme.preset,d.theme.mood)) d.theme.mood=moodDefault(d.theme.preset);
+  if(d.theme.catalogText){ const ct=d.theme.catalogText; if(ct.runL==='인물 도록')ct.runL='캐릭터 영수증'; if(ct.runR==='CATALOGUE RAISONNÉ')ct.runR='OC CATALOGUE'; if(ct.colophon==='ATELIER · RECEIPT — CATALOGUE EDITION · EDITION 1 / 1')ct.colophon='OC RECEIPT — CATALOGUE EDITION · EDITION 1 / 1'; }
+  if(d.theme.collageText && d.theme.collageText.footer==='ATELIER · RECEIPT — CUT-UP EDITION') d.theme.collageText.footer='OC RECEIPT — CUT-UP EDITION';
   d.page=Object.assign({paperTexture:false,paperIntensity:0.6,width:720}, d.page&&typeof d.page==='object'?d.page:{});
   d.page.width=Math.max(400,Math.min(1200,+d.page.width||720));
   d.page.export=Object.assign({format:'png',scale:2,transparent:false,aspect:'auto'}, (d.page.export&&typeof d.page.export==='object')?d.page.export:{});
@@ -770,20 +772,10 @@ const TEMPLATES={
     mkBlock('keyValue',{label:'기본 정보',items:['나이','키','생일','직업','성별','혈액형'].map(k=>({k,v:''}))}),
     mkBlock('tags',{label:'좋아하는 것',items:['']}), mkBlock('tags',{label:'싫어하는 것',items:['']}),
     mkBlock('text',{label:'성격',body:''}), mkBlock('quote',{text:'',source:''}) ]},
-  trpg:{ name:'TRPG 능력치', make:()=>[ idBlock(),
-    mkBlock('keyValue',{label:'기본',items:['종족','직업','레벨'].map(k=>({k,v:''}))}),
-    mkBlock('statBar',{label:'능력치',chart:'radar',stats:['힘','민첩','지능','체력','매력','운'].map(k=>({k,v:50}))}),
-    mkBlock('tags',{label:'장비·기술',items:['']}), mkBlock('text',{label:'배경',body:''}) ]},
   rel:{ name:'관계 중심', make:()=>[ idBlock(),
     mkBlock('keyValue',{label:'기본 정보',items:['나이','소속'].map(k=>({k,v:''}))}),
     mkBlock('relation',{label:'관계',view:'graph',items:[{name:'',role:'',note:''},{name:'',role:'',note:''},{name:'',role:'',note:''}]}),
     mkBlock('text',{label:'성격',body:''}) ]},
-  idol:{ name:'아이돌·연예인', make:()=>[ idBlock('IDOL'),
-    mkBlock('keyValue',{label:'프로필',items:['생일','키','혈액형','포지션','소속사','MBTI'].map(k=>({k,v:''}))}),
-    mkBlock('statBar',{label:'매력 스탯',stats:['보컬','댄스','비주얼','예능','랩'].map(k=>({k,v:60}))}),
-    mkBlock('tags',{label:'좋아하는 것',items:['']}),
-    mkBlock('bgm',{label:'테마곡',title:'',artist:'',url:''}),
-    mkBlock('quote',{text:'',source:''}) ]},
   world:{ name:'설정·세계관', make:()=>[ idBlock(),
     mkBlock('keyValue',{label:'기본',items:['종족','출신','소속','이명','나이'].map(k=>({k,v:''}))}),
     mkBlock('text',{label:'외형',body:''}),
