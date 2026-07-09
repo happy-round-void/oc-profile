@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Receipt — 캐릭터 프로필 메이커 (프로토타입)</title>
+<title>Receipt — 캐릭터 프로필 메이커</title>
 <link rel="stylesheet" href="./assets/fonts/fonts.css">
 <style>
   :root{ --bg:#DADADA; --rail:#F3F3F3; --line:#E4E4E4; --ink:#191919; --mut:#8a8a8a; }
@@ -211,9 +211,9 @@
   .sheet[data-theme=catalog][data-mood=monograph] ul.kv li{ padding:4px 0; }
 
   /* ============ THEME: COLLAGE ============ */
-  .sheet[data-theme=collage]{ --paper:#E9E9E9; --ink:#141414; --mut:#6a6a6a; --card:#F2F1EC; --card2:#E7E2D7; --card3:#F8F7F3; --cardsh:6px 6px 0 rgba(20,20,20,.20); --tape:rgba(30,30,28,.40); padding:40px 36px;
+  .sheet[data-theme=collage]{ --paper:#E9E9E9; --ink:#141414; --mut:#6a6a6a; --card:#F2F1EC; --card2:#E7E2D7; --card3:#F8F7F3; --cardsh:6px 6px 0 rgba(20,20,20,.20); --tape:rgba(30,30,28,.40); padding:40px 36px 62px;
     background-color:#E9E9E9; background-image:linear-gradient(#D9D9D9 1px,transparent 1px),linear-gradient(90deg,#D9D9D9 1px,transparent 1px),radial-gradient(rgba(20,20,20,.05) 1px,transparent 1.4px); background-size:54px 54px,54px 54px,4px 4px; }
-  .sheet[data-theme=collage][data-mood=chic]{ --paper:#ECECEC; --ink:#222; --mut:#8a8a8a; --card:#ECEAE4; --card2:#E4E1D9; --card3:#F4F3EF; --cardsh:3px 4px 0 rgba(20,20,20,.09); --tape:rgba(120,116,105,.16); background-image:radial-gradient(rgba(20,20,20,.04) 1px,transparent 1.3px); background-size:3px 3px; padding:34px 40px; }
+  .sheet[data-theme=collage][data-mood=chic]{ --paper:#ECECEC; --ink:#222; --mut:#8a8a8a; --card:#ECEAE4; --card2:#E4E1D9; --card3:#F4F3EF; --cardsh:3px 4px 0 rgba(20,20,20,.09); --tape:rgba(120,116,105,.16); background-image:radial-gradient(rgba(20,20,20,.04) 1px,transparent 1.3px); background-size:3px 3px; padding:34px 40px 56px; }
   .sheet[data-theme=collage] .cropmark{ display:block; border:0 solid var(--ink); }
   .sheet[data-theme=collage] .cm-tl{ top:14px; left:14px; border-left-width:1.5px; border-top-width:1.5px; }
   .sheet[data-theme=collage] .cm-tr{ top:14px; right:14px; border-right-width:1.5px; border-top-width:1.5px; }
@@ -256,14 +256,14 @@
   .sheet[data-theme=collage] .collage-orn{ display:block; }
   .sheet[data-theme=collage] .collage-orn>*{ position:absolute; pointer-events:none; z-index:6; }
   .collage-orn .orn-reg{ top:12px; right:46px; }
-  .collage-orn .orn-barcode{ bottom:22px; left:30px; width:132px; height:30px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px,var(--ink) 13px 17px,transparent 17px 19px,var(--ink) 19px 20px,transparent 20px 24px); }
-  .collage-orn .orn-footer{ bottom:12px; left:30px; right:30px; text-align:center; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.16em; color:var(--mut); text-transform:uppercase; }
+  .collage-orn .orn-barcode{ bottom:40px; left:30px; width:132px; height:22px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px,var(--ink) 13px 17px,transparent 17px 19px,var(--ink) 19px 20px,transparent 20px 24px); }
+  .collage-orn .orn-footer{ bottom:12px; left:30px; right:30px; text-align:center; border-top:1px solid var(--ink); padding-top:6px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.16em; color:var(--mut); text-transform:uppercase; }
   .sheet[data-theme=collage] .collage-orn [contenteditable]{ pointer-events:auto; cursor:text; }
   .sheet[data-theme=collage] .collage-orn [contenteditable]:hover{ background:rgba(120,150,200,.12); border-radius:2px; }
   .sheet[data-theme=collage] .collage-orn [contenteditable]:focus{ outline:1px dashed rgba(120,150,200,.55); outline-offset:2px; }
-  .collage-orn .orn-iso{ bottom:22px; left:176px; display:flex; height:13px; width:116px; box-shadow:0 0 0 1px rgba(20,20,20,.25); }
+  .collage-orn .orn-iso{ bottom:40px; left:176px; display:flex; height:13px; width:116px; box-shadow:0 0 0 1px rgba(20,20,20,.25); }
   .collage-orn .orn-iso span{ flex:1; }
-  .collage-orn .orn-stamp{ bottom:36px; right:28px; transform:rotate(-8deg); border:2.5px solid var(--accent); color:var(--accent); font-family:'Archivo',sans-serif; font-weight:900; font-size:12px; letter-spacing:.05em; text-align:center; padding:6px 9px; opacity:.82; box-shadow:0 0 0 1px var(--accent) inset; line-height:1; }
+  .collage-orn .orn-stamp{ bottom:48px; right:28px; transform:rotate(-8deg); border:2.5px solid var(--accent); color:var(--accent); font-family:'Archivo',sans-serif; font-weight:900; font-size:12px; letter-spacing:.05em; text-align:center; padding:6px 9px; opacity:.82; box-shadow:0 0 0 1px var(--accent) inset; line-height:1; }
   .collage-orn .orn-stamp small{ display:block; font-size:7.5px; letter-spacing:.2em; margin-top:2px; }
   .sheet[data-theme=collage][data-mood=chic] .collage-orn .orn-stamp,.sheet[data-theme=collage][data-mood=chic] .collage-orn .orn-barcode{ opacity:.45; }
   .sheet[data-theme=collage][data-mood=intense] .name{ box-shadow:4px 5px 0 rgba(20,20,20,.9); letter-spacing:-.01em; }
@@ -893,7 +893,7 @@ function renderBlock(b){
     const rows=b.items.map((it,i)=>`<li><span class="k" contenteditable data-field="k" data-i="${i}" data-ph="항목">${esc(it.k)}</span><span style="flex:1"></span><span class="v" contenteditable data-field="v" data-i="${i}" data-ph="값">${esc(it.v)}</span><span class="rm" data-action="delrow" data-i="${i}">✕</span></li>`).join('');
     html=`<div class="blabel" contenteditable data-field="label" data-ph="섹션 제목">${esc(b.label)}</div><ul class="kv">${rows}</ul><button class="addbtn" data-action="addrow">＋ 항목</button>`;
   } else if(b.type==='tags'){
-    const chips=b.items.map((t,i)=>`<span class="tagchip"><span contenteditable data-field="tag" data-i="${i}" data-ph="태그">${esc(t)}</span><span class="rm" data-action="deltag" data-i="${i}">✕</span></span>`).join('');
+    const chips=b.items.map((t,i)=>`<span class="tagchip"><span class="tgt" contenteditable data-field="tag" data-i="${i}" data-ph="태그">${esc(t)}</span><span class="rm" data-action="deltag" data-i="${i}">✕</span></span>`).join('');
     html=`<div class="blabel" contenteditable data-field="label" data-ph="섹션 제목">${esc(b.label)}</div><div class="tags">${chips}</div><button class="addbtn" data-action="addtag">＋ 태그</button>`;
   } else if(b.type==='text'){
     html=`<div class="blabel" contenteditable data-field="label" data-ph="섹션 제목">${esc(b.label)}</div><div class="text"><div class="body${fx}" contenteditable data-field="body" data-html="1" data-ph="내용을 입력하세요">${sanitizeHTML(b.body)}</div></div>`;
@@ -945,6 +945,7 @@ function renderBlock(b){
   if(prim){ applyStyle(prim,st); if(st.ws&&st.ws!==1){ prim.style.display='inline-block'; prim.style.transformOrigin='left'; prim.style.transform='scaleX('+st.ws+')'; } }
   else wrap.querySelectorAll(TEXT_SEL).forEach(el=>applyStyle(el,st));
   if(st.font||st.color) wrap.querySelectorAll(TEXT_SEL).forEach(el=>{ if(st.font)el.style.fontFamily="'"+st.font+"'"; if(st.color)el.style.color=st.color; });
+  if(b.fx && b.fx!=='none') wrap.querySelectorAll('.v,.tgt,.sl,.tt,.rn,.pll,.bgmt').forEach(el=>el.classList.add('fx-'+b.fx));
   return wrap;
 }
 
