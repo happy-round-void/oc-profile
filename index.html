@@ -402,13 +402,29 @@
     .rail.open{ transform:none; }
     .railtoggle{ display:inline-flex; }
     .stage{ padding:14px; }
-    .top{ gap:8px; padding:0 10px; }
-    .brand,.zoomctl{ display:none; }
+    .top{ gap:8px; padding:0 10px; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; }
+    .top::-webkit-scrollbar{ height:0; }
+    .top>*{ flex:0 0 auto; }
+    .brand{ display:none; }
+  }
+  button:focus-visible,.tab:focus-visible,.mood:focus-visible,.chip:focus-visible,.texbtn:focus-visible,select:focus-visible,input:focus-visible,.switch:focus-visible,.sw button:focus-visible,[data-action]:focus-visible{ outline:2px solid #2f6fed; outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important; } }
+  @media print{
+    @page{ margin:12mm; }
+    html,body{ background:#fff!important; height:auto!important; overflow:visible!important; }
+    .top,.rail,.railtoggle,.pagebar,.fmtbar,#__toast,.expmenu,.modalov{ display:none!important; }
+    .wrap{ display:block!important; height:auto!important; }
+    .stage{ overflow:visible!important; padding:0!important; display:block!important; }
+    .stagewrap{ display:block!important; }
+    .sheet{ zoom:1!important; box-shadow:none!important; margin:0 auto!important; }
+    .block-tools,.addbtn,.rm,.imgctrls,.statmode,.divctrls,.rellink,.px,.gtoggle{ display:none!important; }
+    .block.active{ outline:none!important; }
+    [contenteditable]:focus{ background:none!important; box-shadow:none!important; outline:none!important; }
   }
 </style>
 </head>
 <body>
-  <div class="top">
+  <div class="top" role="toolbar" aria-label="도구 모음">
     <button class="btn railtoggle" id="railToggle" title="패널 열기" style="padding:5px 9px">☰</button>
     <span class="brand">Receipt</span>
     <div class="tabs" id="tabs">
@@ -453,7 +469,7 @@
   </div>
 
   <div class="wrap">
-    <aside class="rail">
+    <aside class="rail" aria-label="편집 패널">
       <div class="sec">
         <h3>내 캐릭터</h3>
         <div id="charList"></div>
@@ -542,7 +558,7 @@
       </div>
     </aside>
 
-    <div class="stage">
+    <div class="stage" role="main" aria-label="편집 지면">
       <div class="stagewrap">
         <div class="pagebar" id="pagebar"></div>
         <div class="sheet" id="sheet" data-theme="collage" data-mood="intense">
@@ -576,7 +592,7 @@ const EN=['Archivo','Space Grotesk','Inter','Manrope','Work Sans','DM Sans','Sor
 const MOODS={ collage:[['intense','A','강렬 — 고대비·큰 파열·테이프'],['chic','B','시크 — 그레이지·여백·절제']], catalog:[['museum','A','미술관 — 여백·큰 활자'],['monograph','B','작가론 — 조밀·서지적']] };
 function moodDefault(p){ return MOODS[p]?MOODS[p][0][0]:''; }
 function moodValid(p,v){ return !!(MOODS[p]&&MOODS[p].some(x=>x[0]===v)); }
-function rebuildMoods(){ const p=doc.theme.preset, list=MOODS[p], el=$('#moods'); if(!el) return; if(!list){ el.style.display='none'; el.innerHTML=''; return; } el.style.display='flex'; el.innerHTML=list.map(([v,l,tip])=>`<button class="mood${v===doc.theme.mood?' on':''}" data-mood="${v}" title="${tip?esc(tip):''}">${l}</button>`).join(''); }
+function rebuildMoods(){ const p=doc.theme.preset, list=MOODS[p], el=$('#moods'); if(!el) return; if(!list){ el.style.display='none'; el.innerHTML=''; return; } el.style.display='flex'; el.innerHTML=list.map(([v,l,tip])=>`<button class="mood${v===doc.theme.mood?' on':''}" data-mood="${v}" title="${tip?esc(tip):''}" aria-label="${tip?esc(tip):esc(l)}" aria-pressed="${v===doc.theme.mood}">${l}</button>`).join(''); }
 // [name, paper, ink, mut, rule, tex] — 도록 배경 톤 프리셋
 const CATALOG_PAPERS=[
   ['웜 아이보리','#F8F6EF','#1A1712','#8a8577','#DDD8CC','rgba(26,23,18,.05)'],
@@ -594,6 +610,7 @@ const CATALOG_TEXTURES={
   laid:{label:'레이드',image:'repeating-linear-gradient(0deg,var(--tex) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--tex) 0 1px,transparent 1px 26px)',size:'auto'},
   linen:{label:'리넨',image:'repeating-linear-gradient(0deg,var(--tex) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--tex) 0 1px,transparent 1px 3px)',size:'auto'}
 };
+function a11yLabels(){ document.querySelectorAll('button[title]:not([aria-label]),[data-action][title]:not([aria-label])').forEach(el=>{ const t=el.getAttribute('title'); if(t) el.setAttribute('aria-label',t); }); document.querySelectorAll('.rm:not([aria-label])').forEach(el=>el.setAttribute('aria-label','삭제')); }
 const CAT_TEXT_DEF={runL:'인물 도록',runR:'CATALOGUE RAISONNÉ',colophon:'ATELIER · RECEIPT — CATALOGUE EDITION · EDITION 1 / 1'};
 const COL_TEXT_DEF={footer:'ATELIER · RECEIPT — CUT-UP EDITION'};
 function buildCatalogControls(){ const pw=$('#catPapers'); if(pw) pw.innerHTML=CATALOG_PAPERS.map(p=>`<button data-paper="${esc(p[0])}" title="${esc(p[0])}" style="background:${p[1]}"></button>`).join(''); const tw=$('#catTextures'); if(tw) tw.innerHTML=Object.entries(CATALOG_TEXTURES).map(([k,t])=>`<button class="texbtn" data-tex="${k}">${t.label}</button>`).join(''); }
@@ -1003,7 +1020,7 @@ function render(){
   $('#pageW').value=doc.page.width||720; $('#pageWV').textContent=doc.page.width||720;
   $('#hexInput').value=doc.theme.accent||'';
   document.querySelectorAll('#swatches button').forEach(s=>s.classList.toggle('on',s.dataset.hex.toLowerCase()===(doc.theme.accent||'').toLowerCase()));
-  syncStylePanel(); syncImgPos(); syncPreset(); renderPageBar(); save(); warmFonts();
+  syncStylePanel(); syncImgPos(); syncPreset(); renderPageBar(); a11yLabels(); save(); warmFonts();
 }
 function renderPageBar(){ const el=$('#pagebar'); if(!el)return; const n=(doc.pages||[]).length;
   el.innerHTML = (doc.pages||[]).map((p,i)=>`<button class="ptab${i===doc.pageIndex?' on':''}" data-page="${i}">${i+1}${n>1?`<span class="px" data-delpage="${i}" title="페이지 삭제">✕</span>`:''}</button>`).join('') + `<button class="padd" id="addPage" title="페이지 추가">＋</button>`;
@@ -1343,7 +1360,9 @@ document.addEventListener('click',()=>$('#exportMenu').classList.remove('open'))
 
 // canvas zoom + editor dark mode
 let uiZoom=parseFloat(localStorage.getItem('receipt:zoom'))||1;
-function applyZoom(){ uiZoom=Math.max(0.4,Math.min(2,uiZoom||1)); const s=$('#sheet'); if(s)s.style.zoom=uiZoom; const l=$('#zoomLbl'); if(l)l.textContent=Math.round(uiZoom*100)+'%'; try{localStorage.setItem('receipt:zoom',uiZoom);}catch(_){} }
+function applyZoom(){ uiZoom=Math.max(0.3,Math.min(2,uiZoom||1)); const s=$('#sheet'); if(s)s.style.zoom=uiZoom; const l=$('#zoomLbl'); if(l)l.textContent=Math.round(uiZoom*100)+'%'; try{localStorage.setItem('receipt:zoom',uiZoom);}catch(_){} }
+function fitToScreen(){ try{ const st=document.querySelector('.stage'); if(!st)return; const sw=(doc.page&&doc.page.width)||720; uiZoom=Math.max(0.3,Math.min(2,(st.clientWidth-24)/sw)); applyZoom(); }catch(_){} }
+let __fitT; window.addEventListener('resize',()=>{ if(window.innerWidth<=900){ clearTimeout(__fitT); __fitT=setTimeout(fitToScreen,160); } });
 $('#zoomIn').addEventListener('click',()=>{ uiZoom=Math.round((uiZoom+0.1)*10)/10; applyZoom(); });
 $('#zoomOut').addEventListener('click',()=>{ uiZoom=Math.round((uiZoom-0.1)*10)/10; applyZoom(); });
 $('#zoomFit').addEventListener('click',()=>{ const st=$('.stage'); const sw=(doc.page&&doc.page.width)||720; uiZoom=Math.max(0.4,Math.min(2,(st.clientWidth-68)/sw)); applyZoom(); });
@@ -1407,7 +1426,7 @@ function openHelp(){ const ov=document.createElement('div'); ov.className='modal
 }
 $('#helpBtn').addEventListener('click',openHelp);
 applyDark();
-(async()=>{ await load(); render(); refreshCharList(); applyZoom(); })();
+(async()=>{ await load(); render(); refreshCharList(); applyZoom(); if(window.innerWidth<=900) setTimeout(fitToScreen,80); })();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
 setTimeout(()=>{ try{ if(!localStorage.getItem('receipt:welcomed')){ localStorage.setItem('receipt:welcomed','1'); localStorage.setItem('receipt:lastBackup',String(Date.now())); openHelp(); } else { const lb=+localStorage.getItem('receipt:lastBackup')||0; if(lb && Date.now()-lb>6048e5){ localStorage.setItem('receipt:lastBackup',String(Date.now())); toast('마지막 백업 후 일주일이 지났어요 — [JSON 저장]으로 백업을 권장합니다.'); } } }catch(_){} }, 1200);
 </script>
