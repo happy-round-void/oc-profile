@@ -180,6 +180,13 @@
   .fx-highlight{ background:linear-gradient(transparent 55%, color-mix(in srgb, var(--accent) 42%, transparent) 0); }
   .fx-underline{ border-bottom:3px solid var(--accent); padding-bottom:1px; display:inline; }
   .fx-vertical{ writing-mode:vertical-rl; }
+  .fx-shadow{ text-shadow:2px 3px 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  .fx-gradient{ background:linear-gradient(92deg, var(--ink), var(--accent)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+  .fx-emboss{ text-shadow:0 1px 0 rgba(255,255,255,.55), 0 -1px 1px rgba(0,0,0,.28); }
+  .fx-retro{ text-shadow:1px 1px 0 var(--accent),2px 2px 0 var(--accent),3px 3px 0 var(--ink); }
+  .fx-boxed{ border:2px solid var(--ink); padding:.04em .28em; display:inline-block; }
+  .portrait{ position:relative; }
+  .portrait .duotint{ position:absolute; inset:0; background:var(--accent); mix-blend-mode:color; pointer-events:none; }
 
   /* ============ THEME: CATALOG ============ */
   .sheet[data-theme=catalog]{ --paper:#F8F6EF; --ink:#1A1712; --mut:#8a8577; --rule:#DDD8CC; --tex:rgba(26,23,18,.05); padding:58px 56px 56px; background:var(--paper); }
@@ -515,6 +522,12 @@
         <div class="sw" id="swatches"></div>
       </div>
 
+      <div class="sec">
+        <h3>폰트 조합</h3>
+        <select id="fontPair" style="width:100%;height:32px;border:1px solid var(--line);border-radius:7px;padding:0 8px"><option value="">— 조합 선택 —</option></select>
+        <div class="hint">제목·본문 폰트를 한 번에 적용합니다(이후 블록별로 변경 가능).</div>
+      </div>
+
       <div class="sec" id="catalogPaperSec" style="display:none">
         <h3>도록 · 종이</h3>
         <div class="field"><label>배경 톤</label><button class="texbtn" id="catPaperAuto">자동</button></div>
@@ -541,7 +554,7 @@
         <div class="field"><label>자간</label><input type="range" id="stLS" min="-0.06" max="0.4" step="0.005" value="0"><span class="mono" id="stLSV" style="font-size:11px">0</span></div>
         <div class="field"><label>장평</label><input type="range" id="stWS" min="0.75" max="1.2" step="0.01" value="1"><span class="mono" id="stWSV" style="font-size:11px">100%</span></div>
         <div class="field"><label>타이포 효과</label><select id="stFx">
-          <option value="none">없음</option><option value="colorBlock">컬러블록</option><option value="outline">아웃라인</option><option value="highlight">형광</option><option value="underline">밑줄</option><option value="vertical">세로쓰기</option>
+          <option value="none">없음</option><option value="colorBlock">컬러블록</option><option value="outline">아웃라인</option><option value="highlight">형광</option><option value="underline">밑줄</option><option value="vertical">세로쓰기</option><option value="shadow">그림자</option><option value="gradient">그라데이션</option><option value="emboss">엠보스</option><option value="retro">입체</option><option value="boxed">박스</option>
         </select></div>
         <div class="field"><label>정렬</label><span class="aseg" id="stAlign"><button data-v="left">좌</button><button data-v="center">가운데</button><button data-v="right">우</button></span></div>
         <button class="btn" id="stReset" style="width:100%;justify-content:center;margin-top:4px">스타일 초기화</button>
@@ -553,7 +566,10 @@
         <div class="field"><label>가로</label><input type="range" id="posX" min="0" max="100" value="50"></div>
         <div class="field"><label>세로</label><input type="range" id="posY" min="0" max="100" value="50"></div>
         <div class="field"><label>확대</label><input type="range" id="posZoom" min="1" max="3" step="0.05" value="1"></div>
-        <button class="btn" id="imgReset" style="width:100%;justify-content:center;margin-top:2px">이미지 크기 초기화</button>
+        <div class="field"><label>대비</label><input type="range" id="adjC" min="0.5" max="2" step="0.05" value="1"></div>
+        <div class="field"><label>밝기</label><input type="range" id="adjB" min="0.5" max="1.5" step="0.05" value="1"></div>
+        <div class="field"><label>듀오톤 (포인트색)</label><span class="toggle"><button class="switch" id="adjDuo" aria-label="듀오톤"></button></span></div>
+        <button class="btn" id="imgReset" style="width:100%;justify-content:center;margin-top:2px">이미지 초기화</button>
         <div class="hint">인물/이미지 블록 선택 시 프레임 안에서 사진을 옮기고 확대·정렬합니다(비파괴).</div>
       </div>
     </aside>
@@ -761,8 +777,33 @@ const TEMPLATES={
   rel:{ name:'관계 중심', make:()=>[ idBlock(),
     mkBlock('keyValue',{label:'기본 정보',items:['나이','소속'].map(k=>({k,v:''}))}),
     mkBlock('relation',{label:'관계',view:'graph',items:[{name:'',role:'',note:''},{name:'',role:'',note:''},{name:'',role:'',note:''}]}),
-    mkBlock('text',{label:'성격',body:''}) ]}
+    mkBlock('text',{label:'성격',body:''}) ]},
+  idol:{ name:'아이돌·연예인', make:()=>[ idBlock('IDOL'),
+    mkBlock('keyValue',{label:'프로필',items:['생일','키','혈액형','포지션','소속사','MBTI'].map(k=>({k,v:''}))}),
+    mkBlock('statBar',{label:'매력 스탯',stats:['보컬','댄스','비주얼','예능','랩'].map(k=>({k,v:60}))}),
+    mkBlock('tags',{label:'좋아하는 것',items:['']}),
+    mkBlock('bgm',{label:'테마곡',title:'',artist:'',url:''}),
+    mkBlock('quote',{text:'',source:''}) ]},
+  world:{ name:'설정·세계관', make:()=>[ idBlock(),
+    mkBlock('keyValue',{label:'기본',items:['종족','출신','소속','이명','나이'].map(k=>({k,v:''}))}),
+    mkBlock('text',{label:'외형',body:''}),
+    mkBlock('text',{label:'설정·서사',body:''}),
+    mkBlock('tags',{label:'능력·특징',items:['']}) ]},
+  battle:{ name:'능력·전투', make:()=>[ idBlock(),
+    mkBlock('keyValue',{label:'전투 정보',items:['무기','속성','클래스'].map(k=>({k,v:''}))}),
+    mkBlock('statBar',{label:'능력치',chart:'radar',stats:['공격','방어','속도','기교','정신','행운'].map(k=>({k,v:50}))}),
+    mkBlock('keyValue',{label:'강점·약점',items:['강점','약점'].map(k=>({k,v:''}))}),
+    mkBlock('text',{label:'전투 스타일',body:''}) ]},
+  gallery:{ name:'갤러리·화보', make:()=>[ idBlock(),
+    mkBlock('gallery',{label:'화보',images:[]}),
+    mkBlock('keyValue',{label:'한눈에',items:['나이','키','한마디'].map(k=>({k,v:''}))}),
+    mkBlock('tags',{label:'키워드',items:['']}) ]},
+  mini:{ name:'미니 카드', make:()=>[ idBlock(),
+    mkBlock('keyValue',{label:'기본',items:['나이','키','생일'].map(k=>({k,v:''}))}),
+    mkBlock('quote',{text:'',source:''}) ]}
 };
+const PAIRINGS={ '기본 (추천)':{d:'Nanum Myeongjo',b:'Pretendard'}, '정통 명조':{d:'Nanum Myeongjo',b:'Gowun Batang'}, '모던 고딕':{d:'Pretendard',b:'Pretendard'}, '임팩트':{d:'Black Han Sans',b:'Gothic A1'}, '감성':{d:'Gowun Batang',b:'Gowun Dodum'}, '에디토리얼':{d:'Hahmlet',b:'Noto Serif KR'}, '손글씨 포인트':{d:'Gaegu',b:'Gowun Dodum'}, '미니멀':{d:'Gothic A1',b:'Gothic A1'} };
+function applyPairing(key){ const p=PAIRINGS[key]; if(!p)return; record(); (doc.pages||[]).forEach(pg=>(pg.blocks||[]).forEach(b=>{ b.style=b.style||{}; b.style.font=(b.type==='identity')?p.d:p.b; })); render(); toast('폰트 조합 적용: '+key); }
 async function newCharFromTemplate(key){ await saveNow(); const t=TEMPLATES[key]||TEMPLATES.blank; const nd=emptyDoc(); nd.blocks=t.make(); if(t.theme) Object.assign(nd.theme,t.theme);
   doc=normalize(nd); activeId=null; undoStack=[];redoStack=[];syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); await saveNow(); }
 function openTemplates(){ const ov=document.createElement('div'); ov.className='modalov';
@@ -877,7 +918,8 @@ function lockSVG(on){ return on
 function portraitHTML(b){
   const src = b.grayscale? (b.portraitGray||b.portraitColor) : (b.portraitColor);
   const pos = b.portraitPos||{x:50,y:50,zoom:1};
-  const inner = src? `<img src="${src}" style="object-position:${pos.x}% ${pos.y}%;transform:scale(${pos.zoom})" alt="">` : `<div class="ph">사진을<br>드래그 또는 클릭</div>`;
+  const adj=b.adj||{}; const ff=[]; if(adj.c&&adj.c!=1)ff.push('contrast('+adj.c+')'); if(adj.b&&adj.b!=1)ff.push('brightness('+adj.b+')'); if(adj.duo)ff.push('grayscale(1)'); const filt=ff.length?('filter:'+ff.join(' ')+';'):'';
+  const inner = src? `<img src="${src}" style="${filt}object-position:${pos.x}% ${pos.y}%;transform:scale(${pos.zoom})" alt="">${adj.duo?'<div class="duotint"></div>':''}` : `<div class="ph">사진을<br>드래그 또는 클릭</div>`;
   const ctrls = b.portraitColor? `<div class="imgctrls">
       <button data-action="gtoggle">${b.grayscale?'컬러':'흑백'}</button>
       <button data-action="crop">크롭</button>
@@ -1045,9 +1087,12 @@ function setStyle(k,v){ const b=findB(activeId); if(!b) return; recordCoalesced(
 function syncImgPos(){ const p=$('#imgPos'); if(!p)return; const b=findB(activeId);
   if(!b || !(b.type==='identity'||b.type==='image') || !b.portraitColor){ p.classList.add('dim'); return; }
   p.classList.remove('dim'); const pos=b.portraitPos||{x:50,y:50,zoom:1}; $('#posX').value=pos.x; $('#posY').value=pos.y; $('#posZoom').value=pos.zoom;
-  document.querySelectorAll('#imgAlign button').forEach(x=>x.classList.toggle('on', x.dataset.v===(b.imgAlign||''))); }
+  document.querySelectorAll('#imgAlign button').forEach(x=>x.classList.toggle('on', x.dataset.v===(b.imgAlign||'')));
+  const adj=b.adj||{}; $('#adjC').value=adj.c||1; $('#adjB').value=adj.b||1; $('#adjDuo').classList.toggle('on',!!adj.duo); }
 function setPos(k,v){ const b=findB(activeId); if(!b)return; recordCoalesced('pos:'+k); b.portraitPos=b.portraitPos||{x:50,y:50,zoom:1}; b.portraitPos[k]=v;
   const img=document.querySelector('#blocks .block[data-id="'+b.id+'"] .portrait img'); if(img){ const p=b.portraitPos; img.style.objectPosition=p.x+'% '+p.y+'%'; img.style.transform='scale('+p.zoom+')'; } save(); }
+function applyImgFilter(img,adj){ adj=adj||{}; const f=[]; if(adj.c&&adj.c!=1)f.push('contrast('+adj.c+')'); if(adj.b&&adj.b!=1)f.push('brightness('+adj.b+')'); if(adj.duo)f.push('grayscale(1)'); img.style.filter=f.join(' '); }
+function setAdj(k,v){ const b=findB(activeId); if(!b)return; recordCoalesced('adj:'+k); b.adj=b.adj||{}; b.adj[k]=v; const img=document.querySelector('#blocks .block[data-id="'+b.id+'"] .portrait img'); if(img) applyImgFilter(img,b.adj); save(); }
 function syncPreset(){ const p=$('#presetSec'); if(!p)return; const b=findB(activeId);
   if(!b || !(b.type==='keyValue'||b.type==='tags')){ p.classList.add('dim'); $('#presetChips').innerHTML=''; return; }
   p.classList.remove('dim'); const list=b.type==='keyValue'?KV_PRESETS:TAG_PRESETS;
@@ -1221,8 +1266,11 @@ $('#stItalic').onclick=()=>{ const b=findB(activeId); if(!b)return; record(); b.
 $('#posX').addEventListener('input',e=>setPos('x',+e.target.value));
 $('#posY').addEventListener('input',e=>setPos('y',+e.target.value));
 $('#posZoom').addEventListener('input',e=>setPos('zoom',+e.target.value));
+$('#adjC').addEventListener('input',e=>setAdj('c',+e.target.value));
+$('#adjB').addEventListener('input',e=>setAdj('b',+e.target.value));
+$('#adjDuo').addEventListener('click',()=>{ const b=findB(activeId); if(!b)return; record(); b.adj=b.adj||{}; b.adj.duo=!b.adj.duo; render(); });
 $('#imgAlign').addEventListener('click',e=>{ const btn=e.target.closest('button'); if(!btn)return; const b=findB(activeId); if(!b)return; record(); b.imgAlign=(b.imgAlign===btn.dataset.v)?'':btn.dataset.v; render(); });
-$('#imgReset').addEventListener('click',()=>{ const b=findB(activeId); if(!b)return; record(); b.portraitPos={x:50,y:50,zoom:1}; render(); });
+$('#imgReset').addEventListener('click',()=>{ const b=findB(activeId); if(!b)return; record(); b.portraitPos={x:50,y:50,zoom:1}; b.adj={c:1,b:1,duo:false}; render(); });
 $('#presetChips').addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(!c)return; const b=findB(activeId); if(!b)return; record();
   if(b.type==='keyValue'){ b.items=b.items||[]; b.items.push({k:c.dataset.v,v:''}); } else if(b.type==='tags'){ b.label=c.dataset.v; } render(); });
 $('#eyedrop').addEventListener('click',async ()=>{
@@ -1396,6 +1444,8 @@ document.addEventListener('keydown',e=>{
   if((e.key==='Delete'||e.key==='Backspace') && !editing && activeId){ e.preventDefault(); record(); doc.blocks=doc.blocks.filter(x=>x.id!==activeId); activeId=null; render(); }
 });
 buildSwatches(); buildCatalogControls();
+$('#fontPair').innerHTML='<option value="">— 조합 선택 —</option>'+Object.keys(PAIRINGS).map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
+$('#fontPair').addEventListener('change',e=>{ if(e.target.value){ applyPairing(e.target.value); e.target.value=''; } });
 $('#newChar').onclick=openTemplates; $('#dupChar').onclick=dupChar; $('#fullBackup').onclick=fullBackup; $('#snapBtn').onclick=openSnapshots;
 $('#charList').addEventListener('click',async e=>{ const del=e.target.closest('[data-del]'); if(del){ e.stopPropagation(); await deleteChar(del.dataset.del); return; } const row=e.target.closest('.charrow'); if(row) switchChar(row.dataset.id); });
 function openHelp(){ const ov=document.createElement('div'); ov.className='modalov';
