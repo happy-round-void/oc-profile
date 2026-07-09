@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receipt — 캐릭터 프로필 메이커</title>
+<meta name="description" content="자작 캐릭터(OC) 프로필을 흑백 편집 디자인 지면 한 장으로 만들고 이미지로 저장하는 웹앱. 도록·콜라주 테마, 한글·영문 60여 종 폰트, 오프라인 저장.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="./assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Receipt">
+<meta property="og:title" content="Receipt — 캐릭터 프로필 메이커">
+<meta property="og:description" content="자작 캐릭터를 흑백 편집 디자인 지면 한 장으로. 도록·콜라주 테마, 60여 종 폰트, 오프라인 저장·PNG 내보내기.">
+<meta property="og:image" content="https://happy-round-void.github.io/oc-profile/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://happy-round-void.github.io/oc-profile/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Receipt — 캐릭터 프로필 메이커">
+<meta name="twitter:description" content="자작 캐릭터를 흑백 편집 디자인 지면 한 장으로.">
+<meta name="twitter:image" content="https://happy-round-void.github.io/oc-profile/assets/og.png">
 <link rel="stylesheet" href="./assets/fonts/fonts.css">
 <style>
   :root{ --bg:#DADADA; --rail:#F3F3F3; --line:#E4E4E4; --ink:#191919; --mut:#8a8a8a; }
@@ -411,6 +430,7 @@
       <button class="btn" id="zoomIn" title="확대" style="padding:5px 9px">＋</button>
       <button class="btn" id="zoomFit" title="화면 맞춤" style="padding:5px 8px">맞춤</button>
     </div>
+    <button class="btn" id="helpBtn" title="사용 안내 · 단축키" style="padding:5px 11px">?</button>
     <button class="btn" id="darkToggle" title="에디터 다크모드" style="padding:5px 9px">◐</button>
     <span id="saveState" class="mono" style="font-size:11px;color:#9a9a9a;margin-right:4px"></span>
     <button class="btn" id="undoBtn" title="실행취소 (Ctrl+Z)" disabled>↶</button>
@@ -553,10 +573,10 @@ const LS = 'receipt:doc';
 
 const KO=['Pretendard','Noto Sans KR','Nanum Gothic','Gothic A1','IBM Plex Sans KR','Gowun Dodum','Sunflower','Dongle','Do Hyeon','Jua','Black Han Sans','Gasoek One','Stylish','Nanum Myeongjo','Noto Serif KR','Gowun Batang','Song Myung','Hahmlet','Gaegu','Nanum Pen Script','Gamja Flower','Nanum Brush Script','Poor Story','Hi Melody','Dokdo','Single Day','Cute Font','Kirang Haerang','Yeon Sung','Gugi'];
 const EN=['Archivo','Space Grotesk','Inter','Manrope','Work Sans','DM Sans','Sora','Anton','Bebas Neue','Syne','Unbounded','Oswald','Archivo Black','Big Shoulders Display','Bricolage Grotesque','Abril Fatface','Fraunces','Newsreader','Instrument Serif','Playfair Display','DM Serif Display','Libre Baskerville','Cormorant Garamond','Spectral','EB Garamond','Pirata One','Space Mono','IBM Plex Mono','JetBrains Mono','DM Mono'];
-const MOODS={ collage:[['intense','A'],['chic','B']], catalog:[['museum','A'],['monograph','B']] };
+const MOODS={ collage:[['intense','A','강렬 — 고대비·큰 파열·테이프'],['chic','B','시크 — 그레이지·여백·절제']], catalog:[['museum','A','미술관 — 여백·큰 활자'],['monograph','B','작가론 — 조밀·서지적']] };
 function moodDefault(p){ return MOODS[p]?MOODS[p][0][0]:''; }
 function moodValid(p,v){ return !!(MOODS[p]&&MOODS[p].some(x=>x[0]===v)); }
-function rebuildMoods(){ const p=doc.theme.preset, list=MOODS[p], el=$('#moods'); if(!el) return; if(!list){ el.style.display='none'; el.innerHTML=''; return; } el.style.display='flex'; el.innerHTML=list.map(([v,l])=>`<button class="mood${v===doc.theme.mood?' on':''}" data-mood="${v}">${l}</button>`).join(''); }
+function rebuildMoods(){ const p=doc.theme.preset, list=MOODS[p], el=$('#moods'); if(!el) return; if(!list){ el.style.display='none'; el.innerHTML=''; return; } el.style.display='flex'; el.innerHTML=list.map(([v,l,tip])=>`<button class="mood${v===doc.theme.mood?' on':''}" data-mood="${v}" title="${tip?esc(tip):''}">${l}</button>`).join(''); }
 // [name, paper, ink, mut, rule, tex] — 도록 배경 톤 프리셋
 const CATALOG_PAPERS=[
   ['웜 아이보리','#F8F6EF','#1A1712','#8a8577','#DDD8CC','rgba(26,23,18,.05)'],
@@ -739,7 +759,7 @@ async function dupChar(){ await saveNow(); const nd=clone(doc); nd.id=uid(); con
   doc=normalize(nd); activeId=null; undoStack=[];redoStack=[];syncUndoUI(); localStorage.setItem('receipt:current',doc.id); render(); await saveNow(); toast('캐릭터를 복제했어요.'); }
 async function fullBackup(){ await saveNow(); let all=[]; try{ all=await dbGetAll()||[]; }catch(e){} const docs=all.map(r=>r.doc);
   const blob=new Blob([JSON.stringify({receiptBackup:1,exportedAt:new Date().toISOString(),docs},null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='receipt-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('전체 백업 저장 ('+docs.length+'개).'); }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='receipt-backup.json'; a.click(); URL.revokeObjectURL(a.href); try{localStorage.setItem('receipt:lastBackup',String(Date.now()));}catch(_){} toast('전체 백업 저장 ('+docs.length+'개).'); }
 async function openSnapshots(){ await saveNow(); let snaps=[]; try{ snaps=await snapAllFor(doc.id)||[]; }catch(e){} snaps.sort((a,b)=>(b.time||'').localeCompare(a.time||''));
   const fmt=t=>{ try{ return new Date(t).toLocaleString('ko',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(_){ return t; } };
   const ov=document.createElement('div'); ov.className='modalov';
@@ -1217,7 +1237,7 @@ $('#fmtbar').addEventListener('click',e=>{ const btn=e.target.closest('[data-fmt
 // save / load / export
 $('#jsonBtn').addEventListener('click',()=>{ const name=charName();
   const blob=new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}); const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download=name+'.receipt.json'; a.click(); URL.revokeObjectURL(a.href); });
+  a.href=URL.createObjectURL(blob); a.download=name+'.receipt.json'; a.click(); URL.revokeObjectURL(a.href); try{localStorage.setItem('receipt:lastBackup',String(Date.now()));}catch(_){} });
 $('#importBtn').addEventListener('click',()=>$('#fileJson').click());
 $('#fileJson').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader();
   r.onload=async ()=>{ try{ const j=JSON.parse(r.result);
@@ -1359,8 +1379,37 @@ document.addEventListener('keydown',e=>{
 buildSwatches(); buildCatalogControls();
 $('#newChar').onclick=openTemplates; $('#dupChar').onclick=dupChar; $('#fullBackup').onclick=fullBackup; $('#snapBtn').onclick=openSnapshots;
 $('#charList').addEventListener('click',async e=>{ const del=e.target.closest('[data-del]'); if(del){ e.stopPropagation(); await deleteChar(del.dataset.del); return; } const row=e.target.closest('.charrow'); if(row) switchChar(row.dataset.id); });
+function openHelp(){ const ov=document.createElement('div'); ov.className='modalov';
+  ov.innerHTML=`<div class="modalwin" style="max-width:520px;text-align:left">
+    <div class="croptitle">Receipt 사용 안내</div>
+    <div style="font-size:13px;line-height:1.8;color:#333;max-height:62vh;overflow:auto;padding:2px 2px 4px">
+      <p style="margin:.2em 0 .8em"><b>자작 캐릭터(OC)를 흑백 편집 디자인 지면 한 장</b>으로 만들어 이미지로 저장합니다.</p>
+      <div style="font-weight:700;margin-bottom:.2em">기본</div>
+      <ul style="margin:.2em 0 .9em;padding-left:1.15em">
+        <li><b>이미지</b> — 인물 블록에 드래그하거나 클릭해 업로드. 우하단 <b>흑백·크롭·투명</b>으로 조정.</li>
+        <li><b>블록</b> — 왼쪽 <b>＋ 블록</b>으로 추가, 손잡이(⠿) 드래그로 정렬, 자물쇠로 잠금.</li>
+        <li><b>테마·무드</b> — 상단 <b>도록 / 콜라주</b> + <b>A / B</b> (버튼에 마우스를 올리면 설명).</li>
+        <li><b>스타일</b> — 블록 선택 후 오른쪽 패널에서 폰트·크기·색·<b>타이포 효과</b>.</li>
+        <li><b>내보내기</b> — 상단 <b>내보내기</b>에서 PNG·JPG·웹페이지(HTML).</li>
+      </ul>
+      <div style="font-weight:700;margin-bottom:.2em">저장 · 백업</div>
+      <ul style="margin:.2em 0 .9em;padding-left:1.15em">
+        <li>작업은 <b>이 브라우저에만 자동 저장</b>됩니다(계정 없음). 브라우저 데이터를 지우거나 기기를 바꾸면 사라집니다.</li>
+        <li>중요한 작업은 꼭 상단 <b>[JSON 저장]</b>으로 파일 백업하세요.</li>
+      </ul>
+      <div style="font-weight:700;margin-bottom:.2em">단축키</div>
+      <div style="font-family:'Space Mono',monospace;font-size:12px;color:#555">Ctrl+Z 되돌리기 · Ctrl+Shift+Z 다시하기 · Ctrl+D 블록 복제 · Del 블록 삭제</div>
+    </div>
+    <div class="cropbtns" style="margin-top:12px"><button class="btn dark" data-c="ok">시작하기</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click',e=>{ if(e.target.closest('[data-c="ok"]')||e.target===ov) ov.remove(); });
+}
+$('#helpBtn').addEventListener('click',openHelp);
 applyDark();
 (async()=>{ await load(); render(); refreshCharList(); applyZoom(); })();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+setTimeout(()=>{ try{ if(!localStorage.getItem('receipt:welcomed')){ localStorage.setItem('receipt:welcomed','1'); localStorage.setItem('receipt:lastBackup',String(Date.now())); openHelp(); } else { const lb=+localStorage.getItem('receipt:lastBackup')||0; if(lb && Date.now()-lb>6048e5){ localStorage.setItem('receipt:lastBackup',String(Date.now())); toast('마지막 백업 후 일주일이 지났어요 — [JSON 저장]으로 백업을 권장합니다.'); } } }catch(_){} }, 1200);
 </script>
 </body>
 </html>

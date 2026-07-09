@@ -1,0 +1,17 @@
+{
+  "name": "Receipt — 캐릭터 프로필 메이커",
+  "short_name": "Receipt",
+  "description": "자작 캐릭터(OC)를 편집 디자인 지면 한 장으로 만들고 이미지로 저장하는 프로필 메이커.",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#DADADA",
+  "theme_color": "#141414",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
