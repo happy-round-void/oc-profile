@@ -413,6 +413,8 @@
     .top::-webkit-scrollbar{ height:0; }
     .top>*{ flex:0 0 auto; }
     .brand{ display:none; }
+    /* the toolbar clips overflow for horizontal scroll, so float the export menu as a fixed bottom sheet instead of an (clipped) absolute dropdown */
+    .expmenu{ position:fixed; left:12px; right:12px; bottom:12px; top:auto; width:auto; z-index:500; box-shadow:0 -6px 28px rgba(0,0,0,.22); }
   }
   button:focus-visible,.tab:focus-visible,.mood:focus-visible,.chip:focus-visible,.texbtn:focus-visible,select:focus-visible,input:focus-visible,.switch:focus-visible,.sw button:focus-visible,[data-action]:focus-visible{ outline:2px solid #2f6fed; outline-offset:2px; }
   @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important; } }
