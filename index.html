@@ -1362,11 +1362,25 @@ async function renderExport(){
 }
 async function doExport(kind){
   const btn=$('#exportBtn'); btn.disabled=true; const old=btn.textContent; btn.textContent=kind==='copy'?'복사 중…':'내보내는 중…';
-  try{ const {canvas,type}=await renderExport();
-    if(kind==='copy'){ const blob=await new Promise(r=>canvas.toBlob(r,'image/png')); await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); toast('클립보드에 복사됐어요.'); }
-    else { const url=canvas.toDataURL(type, type==='image/jpeg'?0.92:undefined); const a=document.createElement('a'); a.href=url; a.download=charName()+(type==='image/jpeg'?'.jpg':'.png'); a.click(); }
+  try{
+    if(kind==='copy'){ await copyImage(); }
+    else { const {canvas,type}=await renderExport(); const url=canvas.toDataURL(type, type==='image/jpeg'?0.92:undefined); const a=document.createElement('a'); a.href=url; a.download=charName()+(type==='image/jpeg'?'.jpg':'.png'); a.click(); }
   }catch(e){ alert((kind==='copy'?'복사':'내보내기')+' 실패: '+(e&&e.message)); }
   finally{ btn.disabled=false; btn.textContent=old; $('#exportMenu').classList.remove('open'); }
+}
+// Clipboard image copy. On iOS Safari, navigator.clipboard.write must be invoked
+// synchronously within the tap gesture and given a Promise<Blob> (the heavy render
+// runs INSIDE the ClipboardItem promise) — awaiting the render first loses the
+// transient activation. Falls back to a PNG download where copy is unsupported/blocked.
+async function copyImage(){
+  const canWrite = !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem && window.isSecureContext);
+  const blobPromise = renderExport().then(({canvas})=> new Promise((res,rej)=>canvas.toBlob(b=> b?res(b):rej(new Error('toBlob 실패')),'image/png')));
+  if(canWrite){
+    try{ await navigator.clipboard.write([ new ClipboardItem({ 'image/png': blobPromise }) ]); toast('클립보드에 복사됐어요.'); return; }
+    catch(_){ /* not supported / blocked → download fallback below */ }
+  }
+  const blob=await blobPromise; const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=charName()+'.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast(canWrite?'이 브라우저에선 복사가 제한되어 PNG로 저장했어요.':'이미지 복사 미지원 — PNG로 저장했어요.');
 }
 async function exportHTML(){
   const btn=$('#expHtml'); if(btn){ btn.disabled=true; btn.textContent='생성 중…'; }
